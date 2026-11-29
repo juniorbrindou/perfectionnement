@@ -339,10 +339,39 @@ class Online {
   /// Appelé une fois connecté au serveur.
   void Function()? onConnected;
 
+  /// Déconnexion d'un compte e-mail ou Google. Le compte reste sur le serveur ; le téléphone repart
+  /// sur un nouveau compte invité (son ancien identifiant d'appareil reste rattaché au compte quitté).
+  /// Renvoie un message d'erreur, ou null.
+  Future<String?> logout() async {
+    if (!hasAccount) return 'Un compte invité ne se déconnecte pas : il serait perdu.';
+    final old = _session;
+    if (old != null) {
+      try {
+        await _client.sessionLogout(session: old);
+      } catch (_) {} // Hors ligne : la session gardée est oubliée quand même.
+    }
+    _session = null;
+    await _delete(_sessionFile);
+    await _delete(_cacheFile);
+    await _delete(deviceIdFile); // Un nouvel identifiant sera tiré : nouveau compte invité.
+    _forget();
+    final ok = await connectGuest();
+    unawaited(onAccountChanged?.call());
+    return ok ? null : 'Déconnecté. Le serveur ne répond pas : reconnecte-toi plus tard.';
+  }
+
   Future<void> _adopt(Session session) async {
     _session = session;
     await _saveSession();
     unawaited(onAccountChanged?.call());
+    _forget();
+    await refreshAccount();
+    _setConnection(Connection.online);
+    unawaited(claimBread());
+  }
+
+  /// Rien de l'ancien compte ne doit rester affiché.
+  void _forget() {
     wallet = {};
     email = '';
     googleLinked = false;
@@ -356,9 +385,6 @@ class Online {
       p.breadToday = false;
       p.breadGain = 0;
     });
-    await refreshAccount();
-    _setConnection(Connection.online);
-    unawaited(claimBread());
   }
 
   // ---------------------------------------------------------------- Session
@@ -461,6 +487,13 @@ class Online {
     if (dir == null) return null;
     final f = File('${dir.path}/$name');
     return await f.exists() ? f.readAsString() : null;
+  }
+
+  Future<void> _delete(String name) async {
+    final dir = _dir;
+    if (dir == null) return;
+    final f = File('${dir.path}/$name');
+    if (await f.exists()) await f.delete();
   }
 
   Future<void> _write(String name, String text) async {

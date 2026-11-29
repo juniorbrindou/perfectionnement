@@ -55,6 +55,23 @@ void main() {
     await capture('profil_protege');
   });
 
+  testWidgets('compte protégé : déconnexion après confirmation, pas pour un invité', (tester) async {
+    Online.instance.email = 'semeur@exemple.invalid';
+    await open(tester, ProfileView.profile);
+    expect(tester.takeException(), isNull, reason: 'rien ne déborde à 360 points');
+    await tester.tap(find.text('Se déconnecter'));
+    await settle(tester, frames: 5);
+    expect(find.text('Se déconnecter ?'), findsOneWidget);
+    expect(find.textContaining('avec ton e-mail'), findsOneWidget);
+    await capture('profil_deconnexion');
+    await tester.tap(find.text('Annuler'));
+    await settle(tester, frames: 5);
+    expect(Online.instance.email, isNotEmpty, reason: 'annulé : rien ne change');
+    Online.instance.email = '';
+    await open(tester, ProfileView.profile);
+    expect(find.text('Se déconnecter'), findsNothing);
+  });
+
   testWidgets('création : mots de passe différents refusés sans appeler le serveur', (tester) async {
     await open(tester, ProfileView.create);
     await tester.enterText(find.byType(TextField).at(0), 'moi@exemple.fr');

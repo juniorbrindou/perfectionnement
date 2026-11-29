@@ -186,8 +186,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ],
       const Spacer(),
       SizedBox(height: 14 * u),
-      if (_online.hasAccount) _badge(u) else ..._guest(u, online),
+      if (_online.hasAccount) ...[
+        _badge(u),
+        _link(u, 'Se déconnecter', _logout, color: _pale, size: 14),
+        if (_error != null && !_renaming) _message(u, _error!),
+      ] else
+        ..._guest(u, online),
     ];
+  }
+
+  /// Déconnexion, après confirmation : le compte reste sur le serveur.
+  Future<void> _logout() async {
+    final how = _online.googleLinked ? 'Google' : 'ton e-mail';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Se déconnecter ?'),
+        content: Text('Ton compte est gardé : tu le retrouves en te connectant avec $how. '
+            'En attendant, ce téléphone joue avec un nouveau compte invité.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annuler')),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Se déconnecter')),
+        ],
+      ),
+    );
+    if (ok == true) await _run(_online.logout);
   }
 
   List<Widget> _guest(double u, bool online) => [

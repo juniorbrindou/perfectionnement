@@ -511,3 +511,16 @@ Vérifié depuis l'adresse publique avec deux comptes de test, supprimés depuis
   le profil. Le joueur coche ses préférées, qui s'enchaînent au hasard ; si aucune n'est cochée, toutes jouent.
   Il n'y a encore qu'**une seule piste**.
 
+## Déconnexion : 2026-11-29 (0.8.3)
+
+« Se déconnecter » apparaît dans le profil pour un compte e-mail ou Google seulement : un compte invité
+déconnecté serait perdu. Après confirmation, `Online.logout()` fait trois choses :
+- il ferme la session sur le serveur (`sessionLogout`) ;
+- il oublie la session, le compte gardé et l'**identifiant d'appareil**. L'ancien identifiant reste rattaché au
+  compte quitté : le garder ramènerait ce compte ;
+- il crée un nouveau compte invité, puis rouvre la liaison temps réel.
+
+Le joueur retrouve son compte avec « J'ai déjà un compte ». Vérifié contre le serveur avec le code de
+l'application : refusé pour un invité ; avec un compte e-mail, un nouvel invité est créé et le compte e-mail
+reste sur le serveur. Les comptes de test ont été supprimés depuis.
+

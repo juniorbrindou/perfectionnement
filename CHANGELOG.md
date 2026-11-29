@@ -3,6 +3,10 @@
 Chaque section devient les notes d'une version publiée (`.\publier <version>`, voir docs/RELEASES.md).
 Elles s'affichent dans le jeu quand une mise à jour est disponible : les écrire pour les joueurs.
 
+## 0.8.3
+
+- **Se déconnecter** : depuis ton profil, si ton compte est protégé par un e-mail ou Google. Tu le retrouves en te reconnectant.
+
 ## 0.8.2
 
 - **Nouvelle application**, plus rapide et plus fluide. Ton compte, tes talents et ta progression sont gardés.
