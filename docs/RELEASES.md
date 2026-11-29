@@ -33,3 +33,11 @@ par-dessus la précédente. Deux cas demandent de désinstaller une fois :
 - un téléphone qui a la version de développement (installée par `.\deployer`, clé de debug) ;
 - le passage à Google Play si Google y signe l'application avec sa propre clé (signature par Google
   Play) : prévenir les testeurs le moment venu.
+
+## 0.8.2 : première version Flutter (2026-11-29)
+
+Construite sur le serveur (branche `flutter`, commit `31b9dcd`), signée avec la clé release, publiée en `v0.8.2`
+avec `gh release create` : `.\publier` ne construit que la version Godot. Fichier publié identique à l'APK
+construit. Les joueurs en 0.6.0 (Godot) reçoivent la fenêtre « Nouvelle version ». L'application Flutter
+interroge le même dépôt (`app/lib/state/update.dart`).
+
