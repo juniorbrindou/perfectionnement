@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/adventure.dart';
 import '../state/player.dart';
@@ -18,6 +19,7 @@ import 'toast.dart';
 import 'top_bar.dart';
 import 'profile/profile_screen.dart';
 import 'leaderboard/leaderboard_screen.dart';
+import '../state/update.dart';
 
 /// Écran d'accueil, d'après l'illustration validée (assets/accueil/accueil.png).
 ///
@@ -68,6 +70,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    AppUpdate.check().then((u) {
+      if (u != null && mounted) _offerUpdate(u);
+    });
     loadImage(Assets.home).then((img) {
       if (mounted) setState(() => _art = img);
     });
@@ -81,6 +86,45 @@ class _HomeScreenState extends State<HomeScreen> {
   void _toast(String text) => showToast(context, text);
 
   // Écrans pas encore réécrits en Flutter.
+  /// Nouvelle version publiée : ses nouveautés et le lien de téléchargement.
+  Future<void> _offerUpdate(AppUpdate u) async {
+    // Après l'animation de démarrage.
+    await Future.delayed(const Duration(seconds: 4));
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Nouvelle version'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('La version ${u.version} est disponible (tu as la ${u.current}).'),
+              if (u.notes.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(u.notes.replaceAll('**', '')),
+              ],
+              const SizedBox(height: 12),
+              const Text('Après le téléchargement, ouvre le fichier pour installer la mise à jour : ta progression est gardée.',
+                  style: TextStyle(fontSize: 12)),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Plus tard')),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(c);
+              launchUrl(Uri.parse(u.url), mode: LaunchMode.externalApplication);
+            },
+            child: const Text('Télécharger'),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _profile() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProfileScreen()));
 
   @override
