@@ -3,6 +3,14 @@
 Chaque section devient les notes d'une version publiée (`.\publier <version>`, voir docs/RELEASES.md).
 Elles s'affichent dans le jeu quand une mise à jour est disponible : les écrire pour les joueurs.
 
+## 0.8.2
+
+- **Nouvelle application**, plus rapide et plus fluide. Ton compte, tes talents et ta progression sont gardés.
+- **Aventure** : le Scribe te pose 10 questions sur chaque étape de la Genèse. Gagne jusqu'à 3 étoiles par difficulté, ou affronte-le en duel.
+- **Salons** : défie directement un membre connecté. Le Berger peut retirer un membre.
+- **Musiques** : choisis tes préférées dans ton profil.
+- **Classement**, sons et animation de démarrage revus.
+
 ## 0.6.0
 
 - **Animation de démarrage** : le duel s'ouvre, la Bible s'élève et le logo se pose sur l'accueil.
