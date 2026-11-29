@@ -75,8 +75,10 @@ function cartesDuChapitre(niveau: number, difficulte: string): CarteSource[] | n
   return duChapitre.length >= TAILLE_MAIN * 2 ? duChapitre : null;
 }
 
-/** Cartes du niveau : les livres du chapitre, ou toute la Bible si elles ne suffisent pas encore. */
+/** Cartes du niveau : les questions de l'étape, sinon les livres du chapitre, sinon toute la Bible. */
 function reserveDuNiveau(niveau: number, difficulte: string): CarteSource[] {
+  const etape = questionsDeLEtape(niveau, difficulte);
+  if (etape.length >= TAILLE_MAIN * 2) return etape;
   const duChapitre = cartesDuChapitre(niveau, difficulte);
   return duChapitre !== null ? duChapitre : CARTES.filter(function (c) { return c.difficulty === difficulte; });
 }
@@ -370,7 +372,10 @@ const rpcArcade: nkruntime.RpcFunction = function (ctx, logger, nk, payload) {
     const niveau = Number(demande.niveau);
     const difficulte = String(demande.difficulte);
     if (DIFFICULTES.indexOf(difficulte) < 0) throw refus("Difficulté inconnue.", nkruntime.Codes.INVALID_ARGUMENT);
-    if (!niveauOuvert(progressionDe(nk, userId).valeur, niveau)) throw refus("Ce niveau n'est pas encore ouvert.");
+    // Ouvert par les victoires contre le Scribe (ancienne aventure) ou par les étoiles du quiz.
+    if (!niveauOuvert(progressionDe(nk, userId).valeur, niveau) && !etapeOuverte(etoilesQuizDe(nk, userId).valeur, niveau)) {
+      throw refus("Ce niveau n'est pas encore ouvert.");
+    }
     const somme = mise("arcade", difficulte);
     if (((compte.wallet && compte.wallet["talents"]) || 0) < somme) throw refus("Pas assez de talents pour cette difficulté.");
     const rec = lireStockage(nk, userId, COLLECTION_PARTIES, CLE_RECENTES);

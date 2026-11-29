@@ -63,6 +63,17 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Niveau 2 · Le jardin d\'Éden'), findsOneWidget);
     expect(find.text('à améliorer'), findsOneWidget);
+
+    // Le choix du mode : le duel montre la mise au lieu des étoiles.
+    await tester.tap(find.text('Duel contre le Scribe'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('mise'), findsNWidgets(3));
+    expect(find.text('à améliorer'), findsNothing);
+    await capture(tester, 'aventure_duel');
+    await tester.tap(find.text('Questions du Scribe'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     await capture(tester, 'aventure_niveau_2');
 
     // Un niveau fermé ne se choisit pas.

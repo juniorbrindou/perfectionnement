@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/adventure.dart';
+import '../../state/arcade_match.dart';
 import '../../state/quiz.dart';
 import '../../state/online.dart';
 import '../../state/player.dart';
 import '../../state/reglages.dart';
 import '../../state/session.dart';
 import '../game/table.dart';
+import '../online/duel_match_screen.dart';
 import 'quiz_screen.dart';
 import '../online/online_screen.dart';
 import '../theme.dart';
@@ -74,6 +76,9 @@ class _AdventureScreenState extends State<AdventureScreen> {
 
   AdventureStars get _stars => Player.instance.adventureStars;
 
+  /// Mode de l'étape : les questions du Scribe (étoiles) ou un duel contre lui (mise).
+  bool _duel = false;
+
   /// Questions disponibles par étape et difficulté, selon le serveur (vide : pas encore lu).
   Map _questions = const {};
 
@@ -122,6 +127,10 @@ class _AdventureScreenState extends State<AdventureScreen> {
       return;
     }
     final name = _chapters.expand((c) => c.levels).firstWhere((l) => l.$1 == _selected, orElse: () => (_selected, '')).$2;
+    if (_duel) {
+      await _playDuel();
+      return;
+    }
     setState(() => _busy = true);
     final quiz = Quiz(_selected, _difficulty);
     try {
@@ -139,6 +148,62 @@ class _AdventureScreenState extends State<AdventureScreen> {
     }
     if (mounted) _select(Adventure.currentLevel(_stars, _levelCount));
   }
+
+  /// Duel contre le Scribe, sur les questions de l'étape, avec sa mise.
+  Future<void> _playDuel() async {
+    final stake = Reglages.instance.miseArcade(_difficulty);
+    if (Player.instance.talents < stake) {
+      showToast(context, 'Il te faut $stake talents pour ce duel.');
+      return;
+    }
+    setState(() => _busy = true);
+    final match = ArcadeMatch(_selected, _difficulty);
+    final error = await match.start();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (error != null) {
+      showToast(context, error);
+      return;
+    }
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => DuelMatchScreen(source: match)));
+    match.dispose();
+  }
+
+  /// Le choix du mode, en deux onglets.
+  Widget _modes(double k) => Container(
+        padding: EdgeInsets.all(3 * k),
+        decoration: BoxDecoration(
+          color: const Color(0x33000000),
+          borderRadius: BorderRadius.circular(14 * k),
+          border: Border.all(color: const Color(0x55D9AE55)),
+        ),
+        child: Row(
+          children: [
+            for (final (duel, label) in const [(false, 'Questions du Scribe'), (true, 'Duel contre le Scribe')])
+              Expanded(
+                child: Semantics(
+                  selected: _duel == duel,
+                  button: true,
+                  child: GestureDetector(
+                    onTap: () => setState(() => _duel = duel),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      padding: EdgeInsets.symmetric(vertical: 6 * k, horizontal: 4 * k),
+                      decoration: BoxDecoration(
+                        color: _duel == duel ? const Color(0xFFD9AE55) : Colors.transparent,
+                        borderRadius: BorderRadius.circular(11 * k),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(label, style: titleStyle(14 * k, _duel == duel ? Palette.ink : paleText)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -271,7 +336,7 @@ class _AdventureScreenState extends State<AdventureScreen> {
       final around = text.scale(12 * k) * 1.1 + text.scale(23 * k) * 1.1 + nextHeight + 51 * k;
       // Sur un écran court, la mention de la suite laisse sa place aux cartes.
       final short = (box.maxHeight - around) / 2 < 98 * k;
-      final cardHeight = ((box.maxHeight - around + (short ? nextHeight : 0)) / 2).clamp(84 * k, 134 * k);
+      final cardHeight = ((box.maxHeight - around + (short ? nextHeight : 0)) / 2).clamp(74 * k, 134 * k);
       return SingleChildScrollView(
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight),
@@ -428,11 +493,9 @@ class _AdventureScreenState extends State<AdventureScreen> {
               fit: BoxFit.scaleDown,
               child: Text('Niveau $level · $name', style: titleStyle(19 * k, goldLight)),
             ),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text('Le Scribe te pose ${Reglages.instance['aventure_questions']} questions · choisis ta difficulté', style: bodyStyle(11.5 * k, paleText)),
-            ),
-            SizedBox(height: 14 * k),
+            SizedBox(height: 7 * k),
+            _modes(k),
+            SizedBox(height: 9 * k),
             ListenableBuilder(
               listenable: Reglages.instance,
               builder: (context, _) => Row(
@@ -446,9 +509,12 @@ class _AdventureScreenState extends State<AdventureScreen> {
                         label: label,
                         help: !_ready(level, d)
                             ? 'bientôt'
-                            : switch (Adventure.stars(_stars, level, d)) { 3 => 'parfait', 0 => 'à gagner', _ => 'à améliorer' },
-                        helpColor: Adventure.stars(_stars, level, d) == 3 ? const Color(0xFF24732F) : null,
-                        stars: Adventure.stars(_stars, level, d),
+                            : _duel
+                                ? 'mise'
+                                : switch (Adventure.stars(_stars, level, d)) { 3 => 'parfait', 0 => 'à gagner', _ => 'à améliorer' },
+                        helpColor: !_duel && Adventure.stars(_stars, level, d) == 3 ? const Color(0xFF24732F) : null,
+                        stars: _duel ? null : Adventure.stars(_stars, level, d),
+                        stake: _duel ? Reglages.instance.miseArcade(d) : null,
                         selected: d == _difficulty,
                         onTap: () => setState(() => _difficulty = d),
                       ),

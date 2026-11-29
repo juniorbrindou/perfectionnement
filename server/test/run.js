@@ -919,4 +919,13 @@ test("aventure : les données de data/ couvrent les 8 étapes avec leurs récits
   niveaux.forEach(function (n) { assert.ok(n.recits && n.recits.length > 0, "récits du niveau " + n.id); });
 });
 
+test("aventure : le duel contre le Scribe joue les questions de l'étape", function () {
+  g.appliquerReglages(g.valeursEnVigueur({}));
+  ["lait", "manne", "solide"].forEach(function (d) {
+    const r = g.reserveDuNiveau(1, d);
+    assert.ok(r.length >= 10, d);
+    r.forEach(function (c) { assert.strictEqual(c.story, "creation", d + " " + c.id); });
+  });
+});
+
 console.log("\n" + ok + " tests serveur réussis");

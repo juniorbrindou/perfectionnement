@@ -457,3 +457,19 @@ cartes à lui, sinon toute la Bible sert), illustrations chargées dès le lance
 (afficher le mot de passe, repères en direct, bouton visible avec le clavier), écran Aventure repeint et tenant sur
 360 × 640. 48 tests. Pas encore vu sur téléphone : la barre de boutons Android et l'étoile de « ★ gagnée ».
 
+## Aventure : quiz ou duel contre le Scribe (2026-11-29, β 0.8.1)
+
+Dans chaque étape, le joueur choisit **Questions du Scribe** ou **Duel contre le Scribe**.
+
+- **Questions du Scribe** : RPC `aventure` (`server/src/aventure.ts`). 10 questions de l'étape (cartes en ligne dont
+  le `story` figure dans `recits` du niveau, `data/aventure.json`), 4 propositions, réponse révélée après coup avec
+  l'explication et la référence. Étoiles par difficulté (0 à 3) selon les bonnes réponses ; le meilleur résultat est
+  gardé (`joueur/quiz`). Seuils, délai, nombre de questions, XP et talents : réglages « Aventure » du back-office
+  (par défaut ★ 7/6/5, ★★ 9/8/8, ★★★ 10 bonnes en Lait/Manne/Solide ; 3 XP par bonne réponse ; 2 talents par
+  étoile nouvelle ; pas de mise). Une étape s'ouvre avec au moins une étoile à la précédente. Les anciennes
+  victoires contre le Scribe valent une étoile, à la première lecture.
+- **Duel contre le Scribe** : RPC `arcade` inchangé (le jeu Godot s'en sert toujours), avec mise. Il joue maintenant
+  les questions de l'étape (`reserveDuNiveau`), et s'ouvre aussi avec les étoiles du quiz. Il ne donne pas d'étoiles.
+- **Contenu** : 240 questions sur la Genèse (`AV-<étape>-<L|M|S>-<nn>`, 10 par difficulté et par étape), rédigées
+  par lot et vérifiées sur la Louis Segond (`tools` : pas de script, voir l'historique), toutes en brouillon.
+
