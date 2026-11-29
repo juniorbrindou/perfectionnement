@@ -704,6 +704,48 @@ test("salons : rôles, départ du Berger, score jamais négatif", function () {
   assert.strictEqual(g.retirerMembre(s, "c"), false, "salon vide");
 });
 
+test("défi direct : seul le défié entre, refus, délai d'une minute, départ du défiant", function () {
+  const s = g.nouveauSalon("s1", { nom: "Bérée", couleur: 1, theme: "jardin", difficulte: "lait", contenu: { type: "bible" } }, "a", "A", 1);
+  s.membres.push({ userId: "b", pseudo: "B", score: 0, depuis: 2 });
+  assert.ok(g.problemeDefi(s, "a", "a", { a: true }).indexOf("toi-même") >= 0);
+  assert.ok(g.problemeDefi(s, "a", "z", { z: true }).indexOf("membre") >= 0);
+  assert.ok(g.problemeDefi(s, "a", "b", {}).indexOf("connecté") >= 0);
+  assert.strictEqual(g.problemeDefi(s, "a", "b", { b: true }), "");
+  assert.ok(g.problemeDefi(s, "z", "b", { b: true }).indexOf("pas membre") >= 0);
+  // La fiche ne montre identifiants et présence qu'aux membres.
+  const fiche = g.ficheSalon(s, "a", { salon: "s1", demande: "" }, { b: true });
+  assert.strictEqual(fiche.classement.filter(function (r) { return r.pseudo === "B"; })[0].enLigne, true);
+  assert.strictEqual(g.ficheSalon(s, "z", { salon: "", demande: "" }, { b: true }).classement[0].joueur, undefined);
+
+  const defi = function () {
+    const p = g.nouvellePartieDuel("salon", "lait", "", "a", ["a", "b"], T0);
+    p.defi = true;
+    return p;
+  };
+  const p = defi();
+  assert.ok(g.accepterArrivee(p, "b") !== "", "le défié n'entre pas avant le défiant");
+  g.arriveeDuel(p, "a", "A", 1, T0);
+  assert.ok(g.accepterArrivee(p, "z").indexOf("adressé") >= 0);
+  assert.strictEqual(g.accepterArrivee(p, "b"), "");
+  assert.deepStrictEqual(types(g.ticDuel(p, T0 + 30000, aleaFixe(1))), [], "le défi attend plus que le duel rapide");
+  assert.strictEqual(g.vueDuel(p, 0, T0 + 30000).temps, 30);
+  assert.strictEqual(g.refusDefi(p, "a"), false, "le défiant ne refuse pas");
+  assert.strictEqual(g.refusDefi(p, "b"), true);
+  assert.strictEqual(p.raisonAnnulation, "defi_refuse");
+  assert.deepStrictEqual(types(g.ticDuel(p, T0 + 30001, aleaFixe(1))), ["terminer"]);
+
+  const lent = defi();
+  g.arriveeDuel(lent, "a", "A", 1, T0);
+  assert.deepStrictEqual(types(g.ticDuel(lent, T0 + 61000, aleaFixe(1))), ["terminer"]);
+  assert.strictEqual(lent.raisonAnnulation, "defi_sans_reponse");
+
+  const parti = defi();
+  g.arriveeDuel(parti, "a", "A", 1, T0);
+  g.departJoueurDuel(parti, "a", T0 + 5);
+  assert.strictEqual(parti.raisonAnnulation, "defi_annule");
+  assert.strictEqual(g.refusDefi(parti, "b"), false, "partie déjà annulée");
+});
+
 test("salons : demande d'adhésion, acceptée par le Berger seulement", function () {
   const nk = fauxNakamaSalons({ a: 100, b: 100, c: 100 });
   const s = g.nouveauSalon("s1", { nom: "Bérée", couleur: 1, theme: "jardin", difficulte: "lait", contenu: { type: "bible" } }, "a", "joueur-a", Date.now());

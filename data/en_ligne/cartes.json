@@ -2155,7 +2155,7 @@
     "reference": "Genèse 1:3-5",
     "explanation": "Dieu dit : Que la lumière soit ! Et la lumière fut. Ce fut le premier jour.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-02",
@@ -2177,7 +2177,7 @@
     "reference": "Genèse 1:26-31",
     "explanation": "Dieu créa l'homme et la femme, puis il y eut un soir et un matin : ce fut le sixième jour.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-03",
@@ -2199,7 +2199,7 @@
     "reference": "Genèse 1:27",
     "explanation": "Dieu créa l'homme à son image, il le créa à l'image de Dieu.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-04",
@@ -2221,7 +2221,7 @@
     "reference": "Genèse 1:20-23",
     "explanation": "Au cinquième jour, Dieu créa les grands poissons, les animaux des eaux et tout oiseau ailé.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-05",
@@ -2243,7 +2243,7 @@
     "reference": "Genèse 2:2",
     "explanation": "Dieu acheva son œuvre et se reposa au septième jour de toute son œuvre.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-06",
@@ -2265,7 +2265,7 @@
     "reference": "Genèse 1:1",
     "explanation": "Au commencement, Dieu créa les cieux et la terre.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-07",
@@ -2287,7 +2287,7 @@
     "reference": "Genèse 1:5",
     "explanation": "Dieu appela la lumière jour, et il appela les ténèbres nuit.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-08",
@@ -2309,7 +2309,7 @@
     "reference": "Genèse 1:14-17",
     "explanation": "Dieu plaça les luminaires dans l'étendue du ciel pour éclairer la terre et présider au jour et à la nuit.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-09",
@@ -2331,7 +2331,7 @@
     "reference": "Genèse 1:11-13",
     "explanation": "La terre produisit de la verdure, de l'herbe et des arbres fruitiers : ce fut le troisième jour.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-L-10",
@@ -2353,7 +2353,7 @@
     "reference": "Genèse 1:31",
     "explanation": "Dieu vit tout ce qu'il avait fait et voici, cela était très bon.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-01",
@@ -2375,7 +2375,7 @@
     "reference": "Genèse 1:6-8",
     "explanation": "Dieu fit l'étendue entre les eaux et il l'appela ciel : ce fut le second jour.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-02",
@@ -2397,7 +2397,7 @@
     "reference": "Genèse 1:9-10",
     "explanation": "Dieu appela le sec terre, et il appela l'amas des eaux mers.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-03",
@@ -2419,7 +2419,7 @@
     "reference": "Genèse 1:2",
     "explanation": "La terre était informe et vide, et des ténèbres couvraient la surface de l'abîme.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-04",
@@ -2441,7 +2441,7 @@
     "reference": "Genèse 1:29",
     "explanation": "Dieu donna à l'homme toute herbe portant de la semence et tout arbre portant du fruit pour nourriture.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-05",
@@ -2463,7 +2463,7 @@
     "reference": "Genèse 1:10",
     "explanation": "Dieu appela le sec terre, et il appela l'amas des eaux mers.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-06",
@@ -2485,7 +2485,7 @@
     "reference": "Genèse 2:3",
     "explanation": "Dieu bénit le septième jour et le sanctifia, parce qu'en ce jour il se reposa de toute son œuvre.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-07",
@@ -2507,7 +2507,7 @@
     "reference": "Genèse 1:2",
     "explanation": "La terre était informe et vide : il y avait des ténèbres à la surface de l'abîme.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-08",
@@ -2529,7 +2529,7 @@
     "reference": "Genèse 1:2",
     "explanation": "Au commencement, l'esprit de Dieu se mouvait au-dessus des eaux.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-09",
@@ -2551,7 +2551,7 @@
     "reference": "Genèse 1:6-8",
     "explanation": "Dieu fit l'étendue pour séparer les eaux d'en dessous d'avec les eaux d'au-dessus.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-M-10",
@@ -2573,7 +2573,7 @@
     "reference": "Genèse 1:28",
     "explanation": "Dieu les bénit et leur dit : Soyez féconds, multipliez, remplissez la terre, et l'assujettissez.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-01",
@@ -2595,7 +2595,7 @@
     "reference": "Genèse 1:14-19",
     "explanation": "Dieu fit les deux grands luminaires et les étoiles : ce fut le quatrième jour.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-02",
@@ -2617,7 +2617,7 @@
     "reference": "Genèse 1:21-23",
     "explanation": "Dieu créa les grands poissons et les oiseaux : ce fut le cinquième jour.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-03",
@@ -2639,7 +2639,7 @@
     "reference": "Genèse 1:9",
     "explanation": "Dieu dit : Que les eaux se rassemblent en un seul lieu, et que le sec paraisse.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-04",
@@ -2661,7 +2661,7 @@
     "reference": "Genèse 1:16",
     "explanation": "Dieu fit les deux grands luminaires : le plus grand pour présider au jour, le plus petit pour présider à la nuit.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-05",
@@ -2683,7 +2683,7 @@
     "reference": "Genèse 1:16",
     "explanation": "Le plus grand luminaire préside au jour, le plus petit à la nuit.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-06",
@@ -2705,7 +2705,7 @@
     "reference": "Genèse 1:21-22",
     "explanation": "Au cinquième jour, Dieu bénit les animaux des eaux et les oiseaux ; l'homme et la femme sont bénis au sixième jour.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-07",
@@ -2727,7 +2727,7 @@
     "reference": "Genèse 1:14",
     "explanation": "Les luminaires sont des signes pour marquer les époques, les jours et les années.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-08",
@@ -2749,7 +2749,7 @@
     "reference": "Genèse 1:16",
     "explanation": "Dieu fit les deux grands luminaires ; il fit aussi les étoiles.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-09",
@@ -2771,7 +2771,7 @@
     "reference": "Genèse 1:24-25",
     "explanation": "La terre produisit des animaux vivants : du bétail, des reptiles et des animaux terrestres.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-1-S-10",
@@ -2793,7 +2793,7 @@
     "reference": "Genèse 1:30",
     "explanation": "À tout animal de la terre et à tout oiseau du ciel, Dieu donna toute herbe verte pour nourriture.",
     "story": "creation",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-01",
@@ -2815,7 +2815,7 @@
     "reference": "Genèse 2:7",
     "explanation": "L'Éternel Dieu forma l'homme de la poussière de la terre et souffla dans ses narines un souffle de vie.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-02",
@@ -2837,7 +2837,7 @@
     "reference": "Genèse 2:21-22",
     "explanation": "Dieu fit tomber un profond sommeil sur l'homme, prit une de ses côtes et en forma une femme.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-03",
@@ -2859,7 +2859,7 @@
     "reference": "Genèse 3:1",
     "explanation": "Le serpent, le plus rusé des animaux des champs, dit à la femme : Dieu a-t-il réellement dit... ?",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-04",
@@ -2881,7 +2881,7 @@
     "reference": "Genèse 2:16-17",
     "explanation": "Tu ne mangeras pas de l'arbre de la connaissance du bien et du mal, car le jour où tu en mangeras, tu mourras.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-05",
@@ -2903,7 +2903,7 @@
     "reference": "Genèse 3:20",
     "explanation": "Adam donna à sa femme le nom d'Ève, car elle a été la mère de tous les vivants.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-06",
@@ -2925,7 +2925,7 @@
     "reference": "Genèse 4:1-2",
     "explanation": "Ève enfanta Caïn, puis son frère Abel.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-07",
@@ -2947,7 +2947,7 @@
     "reference": "Genèse 4:8",
     "explanation": "Comme ils étaient dans les champs, Caïn se jeta sur son frère Abel, et le tua.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-08",
@@ -2969,7 +2969,7 @@
     "reference": "Genèse 4:2",
     "explanation": "Abel fut berger, et Caïn fut laboureur.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-09",
@@ -2991,7 +2991,7 @@
     "reference": "Genèse 3:7",
     "explanation": "Leurs yeux s'ouvrirent ; ils cousirent des feuilles de figuier et s'en firent des ceintures.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-L-10",
@@ -3013,7 +3013,7 @@
     "reference": "Genèse 2:8",
     "explanation": "L'Éternel Dieu planta un jardin en Éden, du côté de l'orient, et il y mit l'homme qu'il avait formé.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-01",
@@ -3035,7 +3035,7 @@
     "reference": "Genèse 3:24",
     "explanation": "Dieu mit à l'orient du jardin d'Éden les chérubins qui agitent une épée flamboyante.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-02",
@@ -3057,7 +3057,7 @@
     "reference": "Genèse 4:2",
     "explanation": "Abel fut berger, et Caïn fut laboureur.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-03",
@@ -3079,7 +3079,7 @@
     "reference": "Genèse 4:3-4",
     "explanation": "Caïn offrit des fruits de la terre ; Abel offrit des premiers-nés de son troupeau.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-04",
@@ -3101,7 +3101,7 @@
     "reference": "Genèse 4:15",
     "explanation": "L'Éternel mit un signe sur Caïn pour que quiconque le trouverait ne le tuât point.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-05",
@@ -3123,7 +3123,7 @@
     "reference": "Genèse 4:16",
     "explanation": "Caïn s'éloigna de la face de l'Éternel et habita dans la terre de Nod, à l'orient d'Éden.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-06",
@@ -3145,7 +3145,7 @@
     "reference": "Genèse 4:25",
     "explanation": "Ève l'appela Seth, car, dit-elle, Dieu m'a donné un autre fils à la place d'Abel.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-07",
@@ -3167,7 +3167,7 @@
     "reference": "Genèse 3:21",
     "explanation": "L'Éternel Dieu fit à Adam et à sa femme des habits de peau, et il les en revêtit.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-08",
@@ -3189,7 +3189,7 @@
     "reference": "Genèse 3:4-5",
     "explanation": "Le serpent dit : Vous ne mourrez point ; le jour où vous en mangerez, vos yeux s'ouvriront.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-09",
@@ -3211,7 +3211,7 @@
     "reference": "Genèse 3:14",
     "explanation": "Tu seras maudit, tu marcheras sur ton ventre, et tu mangeras de la poussière tous les jours de ta vie.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-M-10",
@@ -3233,7 +3233,7 @@
     "reference": "Genèse 2:21",
     "explanation": "L'Éternel Dieu fit tomber un profond sommeil sur l'homme, qui s'endormit, et il prit une de ses côtes.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-01",
@@ -3255,7 +3255,7 @@
     "reference": "Genèse 2:10",
     "explanation": "Un fleuve sortait d'Éden pour arroser le jardin, et de là il se divisait en quatre bras.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-02",
@@ -3277,7 +3277,7 @@
     "reference": "Genèse 2:11",
     "explanation": "Le premier bras est le Pischon, qui entoure tout le pays de Havila, où se trouve l'or.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-03",
@@ -3299,7 +3299,7 @@
     "reference": "Genèse 2:14",
     "explanation": "Le troisième fleuve est le Hiddékel, qui coule à l'orient de l'Assyrie ; le quatrième est l'Euphrate.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-04",
@@ -3321,7 +3321,7 @@
     "reference": "Genèse 4:17",
     "explanation": "Caïn bâtit une ville, et il lui donna le nom de son fils Hénoc.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-05",
@@ -3343,7 +3343,7 @@
     "reference": "Genèse 4:21",
     "explanation": "Jubal, frère de Jabal, fut le père de tous ceux qui jouent de la harpe et du chalumeau.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-06",
@@ -3365,7 +3365,7 @@
     "reference": "Genèse 4:22",
     "explanation": "Tsilla enfanta Tubal-Caïn, qui forgeait tous les instruments d'airain et de fer.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-07",
@@ -3387,7 +3387,7 @@
     "reference": "Genèse 4:19",
     "explanation": "Lémec prit deux femmes : le nom de l'une était Ada, et le nom de l'autre Tsilla.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-08",
@@ -3409,7 +3409,7 @@
     "reference": "Genèse 4:24",
     "explanation": "Caïn sera vengé sept fois, et Lémec soixante-dix-sept fois.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-09",
@@ -3431,7 +3431,7 @@
     "reference": "Genèse 4:26",
     "explanation": "Seth eut un fils et l'appela Énosch ; alors on commença à invoquer le nom de l'Éternel.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-2-S-10",
@@ -3453,7 +3453,7 @@
     "reference": "Genèse 2:11-12",
     "explanation": "Le Pischon entoure le pays de Havila, où se trouve l'or ; l'or de ce pays est pur.",
     "story": "eden",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-01",
@@ -3475,7 +3475,7 @@
     "reference": "Genèse 6:10",
     "explanation": "Noé engendra trois fils : Sem, Cham et Japhet.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-02",
@@ -3497,7 +3497,7 @@
     "reference": "Genèse 8:11",
     "explanation": "La colombe revint le soir avec une feuille d'olivier arrachée : Noé connut que les eaux avaient diminué.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-03",
@@ -3519,7 +3519,7 @@
     "reference": "Genèse 9:12-13",
     "explanation": "Dieu dit : J'ai placé mon arc dans la nue, et il servira de signe d'alliance entre moi et la terre.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-04",
@@ -3541,7 +3541,7 @@
     "reference": "Genèse 7:12",
     "explanation": "La pluie tomba sur la terre quarante jours et quarante nuits.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-05",
@@ -3563,7 +3563,7 @@
     "reference": "Genèse 6:10",
     "explanation": "Noé engendra trois fils : Sem, Cham et Japhet ; leur postérité peupla toute la terre.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-06",
@@ -3585,7 +3585,7 @@
     "reference": "Genèse 8:4",
     "explanation": "Le septième mois, le dix-septième jour du mois, l'arche s'arrêta sur les montagnes d'Ararat.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-07",
@@ -3607,7 +3607,7 @@
     "reference": "Genèse 6:17",
     "explanation": "Dieu dit : Je vais faire venir le déluge d'eaux sur la terre, pour détruire toute chair.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-08",
@@ -3629,7 +3629,7 @@
     "reference": "Genèse 7:9",
     "explanation": "Les animaux entrèrent dans l'arche auprès de Noé deux à deux, un mâle et une femelle.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-09",
@@ -3651,7 +3651,7 @@
     "reference": "Genèse 8:20",
     "explanation": "Noé bâtit un autel à l'Éternel et offrit des holocaustes de bêtes pures et d'oiseaux purs.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-L-10",
@@ -3673,7 +3673,7 @@
     "reference": "Genèse 7:7",
     "explanation": "Noé entra dans l'arche avec ses fils, sa femme et les femmes de ses fils.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-01",
@@ -3695,7 +3695,7 @@
     "reference": "Genèse 8:7-8",
     "explanation": "Noé lâcha d'abord le corbeau, qui sortit en partant et revenant ; il lâcha ensuite la colombe.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-02",
@@ -3717,7 +3717,7 @@
     "reference": "Genèse 7:16",
     "explanation": "Quand tous furent entrés comme Dieu l'avait ordonné, l'Éternel ferma la porte sur Noé.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-03",
@@ -3739,7 +3739,7 @@
     "reference": "Genèse 9:20",
     "explanation": "Noé commença à cultiver la terre et planta de la vigne ; il but du vin et s'enivra.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-04",
@@ -3761,7 +3761,7 @@
     "reference": "Genèse 7:6",
     "explanation": "Noé avait six cents ans lorsque le déluge d'eaux fut sur la terre.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-05",
@@ -3783,7 +3783,7 @@
     "reference": "Genèse 5:24",
     "explanation": "Hénoc marcha avec Dieu ; puis il ne fut plus, parce que Dieu le prit.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-06",
@@ -3805,7 +3805,7 @@
     "reference": "Genèse 5:28-29",
     "explanation": "Lémec, âgé de cent quatre-vingt-deux ans, engendra un fils et lui donna le nom de Noé.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-07",
@@ -3827,7 +3827,7 @@
     "reference": "Genèse 9:22",
     "explanation": "Cham, père de Canaan, vit la nudité de son père et le rapporta dehors à ses deux frères.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-08",
@@ -3849,7 +3849,7 @@
     "reference": "Genèse 9:24-25",
     "explanation": "À son réveil, Noé dit : Maudit soit Canaan ! Qu'il soit l'esclave des esclaves de ses frères !",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-09",
@@ -3871,7 +3871,7 @@
     "reference": "Genèse 9:23",
     "explanation": "Sem et Japhet mirent le manteau sur leurs épaules, marchèrent à reculons et couvrirent leur père.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-M-10",
@@ -3893,7 +3893,7 @@
     "reference": "Genèse 9:3-4",
     "explanation": "Tout ce qui a vie servira de nourriture, mais vous ne mangerez point de chair avec son âme, avec son sang.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-01",
@@ -3915,7 +3915,7 @@
     "reference": "Genèse 6:14",
     "explanation": "Dieu dit à Noé : Fais-toi une arche de bois de gopher, enduite de poix en dedans et en dehors.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-02",
@@ -3937,7 +3937,7 @@
     "reference": "Genèse 6:15",
     "explanation": "L'arche devait avoir trois cents coudées de longueur, cinquante de largeur et trente de hauteur.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-03",
@@ -3959,7 +3959,7 @@
     "reference": "Genèse 7:24",
     "explanation": "Les eaux furent grosses sur la terre pendant cent cinquante jours.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-04",
@@ -3981,7 +3981,7 @@
     "reference": "Genèse 7:20",
     "explanation": "Les eaux s'élevèrent de quinze coudées au-dessus des montagnes, qui furent couvertes.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-05",
@@ -4003,7 +4003,7 @@
     "reference": "Genèse 7:2",
     "explanation": "Noé devait prendre sept couples de tous les animaux purs, et une paire de ceux qui ne sont pas purs.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-06",
@@ -4025,7 +4025,7 @@
     "reference": "Genèse 5:32",
     "explanation": "Noé, âgé de cinq cents ans, engendra Sem, Cham et Japhet.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-07",
@@ -4047,7 +4047,7 @@
     "reference": "Genèse 9:28",
     "explanation": "Noé vécut, après le déluge, trois cent cinquante ans.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-08",
@@ -4069,7 +4069,7 @@
     "reference": "Genèse 9:29",
     "explanation": "Tous les jours de Noé furent de neuf cent cinquante ans ; puis il mourut.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-09",
@@ -4091,7 +4091,7 @@
     "reference": "Genèse 5:23",
     "explanation": "Tous les jours d'Hénoc furent de trois cent soixante-cinq ans.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-3-S-10",
@@ -4113,7 +4113,7 @@
     "reference": "Genèse 8:9-10",
     "explanation": "Après le premier retour de la colombe, Noé attendit encore sept autres jours et la lâcha de nouveau.",
     "story": "deluge",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-01",
@@ -4135,7 +4135,7 @@
     "reference": "Genèse 11:2-4",
     "explanation": "Ils dirent : Bâtissons-nous une ville et une tour dont le sommet touche au ciel.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-02",
@@ -4157,7 +4157,7 @@
     "reference": "Genèse 11:9",
     "explanation": "On l'appela Babel, car c'est là que l'Éternel confondit le langage de toute la terre.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-03",
@@ -4179,7 +4179,7 @@
     "reference": "Genèse 11:1",
     "explanation": "Toute la terre avait une seule langue et les mêmes mots.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-04",
@@ -4201,7 +4201,7 @@
     "reference": "Genèse 11:7",
     "explanation": "L'Éternel dit : Confondons leur langage, afin qu'ils n'entendent plus la langue les uns des autres.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-05",
@@ -4223,7 +4223,7 @@
     "reference": "Genèse 11:8",
     "explanation": "L'Éternel les dispersa loin de là sur la face de toute la terre, et ils cessèrent de bâtir la ville.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-06",
@@ -4245,7 +4245,7 @@
     "reference": "Genèse 11:4",
     "explanation": "Ils voulaient se faire un nom, afin de ne pas être dispersés sur la face de toute la terre.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-07",
@@ -4267,7 +4267,7 @@
     "reference": "Genèse 11:3",
     "explanation": "Ils firent des briques cuites au feu, et la brique leur servit de pierre.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-08",
@@ -4289,7 +4289,7 @@
     "reference": "Genèse 11:29",
     "explanation": "Le nom de la femme d'Abram était Saraï, et celui de la femme de Nachor était Milca.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-09",
@@ -4311,7 +4311,7 @@
     "reference": "Genèse 11:27",
     "explanation": "Térach engendra Abram, Nachor et Haran. Haran engendra Lot.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-L-10",
@@ -4333,7 +4333,7 @@
     "reference": "Genèse 11:31",
     "explanation": "Ils sortirent ensemble d'Ur en Chaldée pour aller au pays de Canaan, et vinrent jusqu'à Charan.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-01",
@@ -4355,7 +4355,7 @@
     "reference": "Genèse 10:8-9",
     "explanation": "Nimrod, fils de Cusch, fut un vaillant chasseur devant l'Éternel.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-02",
@@ -4377,7 +4377,7 @@
     "reference": "Genèse 11:2",
     "explanation": "Partis de l'orient, ils trouvèrent une plaine au pays de Schinear, et ils y habitèrent.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-03",
@@ -4399,7 +4399,7 @@
     "reference": "Genèse 11:3",
     "explanation": "La brique leur servit de pierre, et le bitume leur servit de ciment.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-04",
@@ -4421,7 +4421,7 @@
     "reference": "Genèse 11:5",
     "explanation": "L'Éternel descendit pour voir la ville et la tour que bâtissaient les fils des hommes.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-05",
@@ -4443,7 +4443,7 @@
     "reference": "Genèse 11:31-32",
     "explanation": "Térach et les siens s'établirent à Charan ; les jours de Térach furent de deux cent cinq ans, et il mourut à Charan.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-06",
@@ -4465,7 +4465,7 @@
     "reference": "Genèse 11:28",
     "explanation": "Haran mourut en présence de Térach, son père, au pays de sa naissance, à Ur en Chaldée.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-07",
@@ -4487,7 +4487,7 @@
     "reference": "Genèse 11:29",
     "explanation": "La femme de Nachor était Milca, fille d'Haran, père de Milca et de Jisca.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-08",
@@ -4509,7 +4509,7 @@
     "reference": "Genèse 11:30",
     "explanation": "Saraï était stérile : elle n'avait point d'enfants.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-09",
@@ -4531,7 +4531,7 @@
     "reference": "Genèse 10:11",
     "explanation": "De ce pays-là sortit Assur ; il bâtit Ninive, Rehoboth Hir, Calach et Résen.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-M-10",
@@ -4553,7 +4553,7 @@
     "reference": "Genèse 10:25",
     "explanation": "L'un des fils d'Héber fut nommé Péleg, parce que de son temps la terre fut partagée.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-01",
@@ -4575,7 +4575,7 @@
     "reference": "Genèse 11:26",
     "explanation": "Térach, âgé de soixante-dix ans, engendra Abram, Nachor et Haran.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-02",
@@ -4597,7 +4597,7 @@
     "reference": "Genèse 11:32",
     "explanation": "Les jours de Térach furent de deux cent cinq ans ; et Térach mourut à Charan.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-03",
@@ -4619,7 +4619,7 @@
     "reference": "Genèse 11:10",
     "explanation": "Sem, âgé de cent ans, engendra Arpacschad, deux ans après le déluge.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-04",
@@ -4641,7 +4641,7 @@
     "reference": "Genèse 11:10",
     "explanation": "Sem, âgé de cent ans, engendra Arpacschad, deux ans après le déluge.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-05",
@@ -4663,7 +4663,7 @@
     "reference": "Genèse 10:25",
     "explanation": "Il naquit à Héber deux fils : Péleg, et son frère Jokthan.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-06",
@@ -4685,7 +4685,7 @@
     "reference": "Genèse 10:15",
     "explanation": "Canaan engendra Sidon, son premier-né, et Heth.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-07",
@@ -4707,7 +4707,7 @@
     "reference": "Genèse 10:13-14",
     "explanation": "Mitsraïm engendra entre autres les Casluhim, d'où sont sortis les Philistins.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-08",
@@ -4729,7 +4729,7 @@
     "reference": "Genèse 10:8",
     "explanation": "Cusch engendra Nimrod ; c'est lui qui commença à être puissant sur la terre.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-09",
@@ -4751,7 +4751,7 @@
     "reference": "Genèse 10:2",
     "explanation": "Les fils de Japhet furent : Gomer, Magog, Madaï, Javan, Tubal, Méschec et Tiras.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-4-S-10",
@@ -4773,7 +4773,7 @@
     "reference": "Genèse 11:24",
     "explanation": "Nachor, âgé de vingt-neuf ans, engendra Térach.",
     "story": "babel",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-01",
@@ -4795,7 +4795,7 @@
     "reference": "Genèse 17:5",
     "explanation": "On ne t'appellera plus Abram ; ton nom sera Abraham, car Dieu le rend père d'une multitude de nations.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-02",
@@ -4817,7 +4817,7 @@
     "reference": "Genèse 21:2-3",
     "explanation": "Sara enfanta un fils à Abraham dans sa vieillesse, et Abraham lui donna le nom d'Isaac.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-03",
@@ -4839,7 +4839,7 @@
     "reference": "Genèse 12:4-5",
     "explanation": "Abram prit Saraï, sa femme, et Lot, fils de son frère, et ils partirent pour le pays de Canaan.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-04",
@@ -4861,7 +4861,7 @@
     "reference": "Genèse 19:26",
     "explanation": "La femme de Lot regarda en arrière, et elle devint une statue de sel.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-05",
@@ -4883,7 +4883,7 @@
     "reference": "Genèse 19:24",
     "explanation": "L'Éternel fit pleuvoir du ciel sur Sodome et sur Gomorrhe du soufre et du feu.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-06",
@@ -4905,7 +4905,7 @@
     "reference": "Genèse 22:13",
     "explanation": "Abraham vit un bélier retenu dans un buisson par les cornes et l'offrit en holocauste à la place de son fils.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-07",
@@ -4927,7 +4927,7 @@
     "reference": "Genèse 16:1-3",
     "explanation": "Saraï, qui n'avait pas d'enfants, prit Agar, sa servante égyptienne, et la donna pour femme à Abram.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-08",
@@ -4949,7 +4949,7 @@
     "reference": "Genèse 16:15",
     "explanation": "Agar enfanta un fils à Abram, qui lui donna le nom d'Ismaël.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-09",
@@ -4971,7 +4971,7 @@
     "reference": "Genèse 21:5",
     "explanation": "Abraham était âgé de cent ans à la naissance d'Isaac, son fils.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-L-10",
@@ -4993,7 +4993,7 @@
     "reference": "Genèse 12:10",
     "explanation": "Il y eut une grande famine dans le pays, et Abram descendit en Égypte pour y séjourner.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-01",
@@ -5015,7 +5015,7 @@
     "reference": "Genèse 17:15",
     "explanation": "Dieu dit à Abraham : tu ne donneras plus à Saraï le nom de Saraï, mais son nom sera Sara.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-02",
@@ -5037,7 +5037,7 @@
     "reference": "Genèse 18:1-2",
     "explanation": "Assis à l'entrée de sa tente, Abraham leva les yeux et vit trois hommes debout près de lui.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-03",
@@ -5059,7 +5059,7 @@
     "reference": "Genèse 14:18-20",
     "explanation": "Melchisédek, roi de Salem et sacrificateur du Dieu Très-Haut, bénit Abram, qui lui donna la dîme de tout.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-04",
@@ -5081,7 +5081,7 @@
     "reference": "Genèse 18:10-12",
     "explanation": "Sara écoutait à l'entrée de la tente ; elle rit en elle-même, car elle et Abraham étaient vieux.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-05",
@@ -5103,7 +5103,7 @@
     "reference": "Genèse 17:10-11",
     "explanation": "Tout mâle parmi vous sera circoncis ; ce sera un signe d'alliance entre moi et vous.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-06",
@@ -5125,7 +5125,7 @@
     "reference": "Genèse 22:2",
     "explanation": "Va-t'en au pays de Morija, et là offre-le en holocauste sur l'une des montagnes que je te dirai.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-07",
@@ -5147,7 +5147,7 @@
     "reference": "Genèse 20:2",
     "explanation": "Abraham disait de Sara : c'est ma sœur, et Abimélec, roi de Guérar, fit enlever Sara.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-08",
@@ -5169,7 +5169,7 @@
     "reference": "Genèse 18:32",
     "explanation": "Peut-être s'y trouvera-t-il dix justes. Et l'Éternel dit : je ne la détruirai point, à cause de ces dix justes.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-09",
@@ -5191,7 +5191,7 @@
     "reference": "Genèse 23:19",
     "explanation": "Abraham enterra Sara, sa femme, dans la caverne du champ de Macpéla, vis-à-vis de Mamré, qui est Hébron.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-M-10",
@@ -5213,7 +5213,7 @@
     "reference": "Genèse 21:19",
     "explanation": "Dieu lui ouvrit les yeux, et elle vit un puits d'eau ; elle remplit l'outre et donna à boire à l'enfant.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-01",
@@ -5235,7 +5235,7 @@
     "reference": "Genèse 12:4",
     "explanation": "Abram était âgé de soixante-quinze ans, lorsqu'il sortit de Charan.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-02",
@@ -5257,7 +5257,7 @@
     "reference": "Genèse 14:14",
     "explanation": "Abram arma trois cent dix-huit de ses plus braves serviteurs, nés dans sa maison, et poursuivit les rois jusqu'à Dan.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-03",
@@ -5279,7 +5279,7 @@
     "reference": "Genèse 23:1",
     "explanation": "La vie de Sara fut de cent vingt-sept ans.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-04",
@@ -5301,7 +5301,7 @@
     "reference": "Genèse 23:15-16",
     "explanation": "Abraham pesa à Éphron quatre cents sicles d'argent pour le champ et la caverne de Macpéla.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-05",
@@ -5323,7 +5323,7 @@
     "reference": "Genèse 15:2",
     "explanation": "Je m'en vais sans enfants ; et l'héritier de ma maison, c'est Éliézer de Damas.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-06",
@@ -5345,7 +5345,7 @@
     "reference": "Genèse 17:25",
     "explanation": "Ismaël, son fils, était âgé de treize ans lorsqu'il fut circoncis.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-07",
@@ -5367,7 +5367,7 @@
     "reference": "Genèse 22:14",
     "explanation": "Abraham donna à ce lieu le nom de Jehova-Jiré : à la montagne de l'Éternel il sera pourvu.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-08",
@@ -5389,7 +5389,7 @@
     "reference": "Genèse 16:13",
     "explanation": "Elle appela Atta-El-roï le nom de l'Éternel qui lui avait parlé ; le puits fut appelé Lachaï-roï.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-09",
@@ -5411,7 +5411,7 @@
     "reference": "Genèse 14:9-17",
     "explanation": "Abram revint vainqueur de Kedorlaomer, roi d'Élam, et des rois qui étaient avec lui.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-5-S-10",
@@ -5433,7 +5433,7 @@
     "reference": "Genèse 25:1-2",
     "explanation": "Abraham prit encore une femme, nommée Ketura, qui lui enfanta Zimran, Jokschan, Medan, Madian, Jischbak et Schuach.",
     "story": "abraham",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-01",
@@ -5455,7 +5455,7 @@
     "reference": "Genèse 24:67",
     "explanation": "Isaac conduisit Rebecca dans la tente de Sara, sa mère ; elle devint sa femme, et il l'aima.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-02",
@@ -5477,7 +5477,7 @@
     "reference": "Genèse 25:24-26",
     "explanation": "Rebecca avait deux jumeaux dans son ventre : le premier fut nommé Ésaü, et son frère Jacob.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-03",
@@ -5499,7 +5499,7 @@
     "reference": "Genèse 25:29-34",
     "explanation": "Ésaü, accablé de fatigue, vendit son droit d'aînesse, et Jacob lui donna du pain et du potage de lentilles.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-04",
@@ -5521,7 +5521,7 @@
     "reference": "Genèse 25:27",
     "explanation": "Ésaü devint un habile chasseur, un homme des champs ; Jacob restait sous les tentes.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-05",
@@ -5543,7 +5543,7 @@
     "reference": "Genèse 27:6-17",
     "explanation": "Rebecca prépara le mets, revêtit Jacob des habits d'Ésaü et lui couvrit les mains de peaux de chevreaux.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-06",
@@ -5565,7 +5565,7 @@
     "reference": "Genèse 27:16",
     "explanation": "Elle couvrit ses mains de la peau des chevreaux, et son cou qui était sans poil.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-07",
@@ -5587,7 +5587,7 @@
     "reference": "Genèse 24:19-20",
     "explanation": "Rebecca dit : je puiserai aussi pour tes chameaux ; et elle puisa pour tous les chameaux.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-08",
@@ -5609,7 +5609,7 @@
     "reference": "Genèse 27:23-29",
     "explanation": "Isaac ne reconnut pas Jacob, parce que ses mains étaient velues comme celles d'Ésaü, et il le bénit.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-09",
@@ -5631,7 +5631,7 @@
     "reference": "Genèse 24:2-4",
     "explanation": "Abraham fit jurer à son serviteur d'aller dans sa patrie prendre une femme pour son fils Isaac.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-L-10",
@@ -5653,7 +5653,7 @@
     "reference": "Genèse 25:28",
     "explanation": "Isaac aimait Ésaü, parce qu'il mangeait du gibier ; et Rebecca aimait Jacob.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-01",
@@ -5675,7 +5675,7 @@
     "reference": "Genèse 24:29",
     "explanation": "Rebecca avait un frère, nommé Laban, qui courut dehors vers l'homme, près de la source.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-02",
@@ -5697,7 +5697,7 @@
     "reference": "Genèse 24:47",
     "explanation": "J'ai mis l'anneau à son nez, et les bracelets à ses mains.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-03",
@@ -5719,7 +5719,7 @@
     "reference": "Genèse 24:65",
     "explanation": "Le serviteur répondit : c'est mon seigneur. Alors elle prit son voile, et se couvrit.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-04",
@@ -5741,7 +5741,7 @@
     "reference": "Genèse 25:28",
     "explanation": "Isaac aimait Ésaü, parce qu'il mangeait du gibier ; et Rebecca aimait Jacob.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-05",
@@ -5763,7 +5763,7 @@
     "reference": "Genèse 25:30",
     "explanation": "Ésaü demanda à manger de ce roux ; c'est pour cela qu'on lui donna le nom d'Édom.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-06",
@@ -5785,7 +5785,7 @@
     "reference": "Genèse 25:26",
     "explanation": "Ensuite sortit son frère, dont la main tenait le talon d'Ésaü ; on lui donna le nom de Jacob.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-07",
@@ -5807,7 +5807,7 @@
     "reference": "Genèse 27:43",
     "explanation": "Lève-toi, fuis chez Laban, mon frère, à Charan, jusqu'à ce que la fureur de ton frère s'apaise.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-08",
@@ -5829,7 +5829,7 @@
     "reference": "Genèse 26:8-9",
     "explanation": "Abimélec, roi des Philistins, regardant par la fenêtre, vit Isaac qui plaisantait avec Rebecca, sa femme.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-09",
@@ -5851,7 +5851,7 @@
     "reference": "Genèse 26:15",
     "explanation": "Les Philistins comblèrent les puits qu'avaient creusés les serviteurs d'Abraham et les remplirent de poussière.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-M-10",
@@ -5873,7 +5873,7 @@
     "reference": "Genèse 24:10",
     "explanation": "Le serviteur prit dix chameaux parmi ceux de son seigneur et partit pour la ville de Nachor.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-01",
@@ -5895,7 +5895,7 @@
     "reference": "Genèse 25:20",
     "explanation": "Isaac était âgé de quarante ans, quand il prit pour femme Rebecca, fille de Bethuel.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-02",
@@ -5917,7 +5917,7 @@
     "reference": "Genèse 25:26",
     "explanation": "Isaac était âgé de soixante ans, lorsqu'ils naquirent.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-03",
@@ -5939,7 +5939,7 @@
     "reference": "Genèse 26:22",
     "explanation": "Il l'appela Rehoboth, car, dit-il, l'Éternel nous a maintenant mis au large.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-04",
@@ -5961,7 +5961,7 @@
     "reference": "Genèse 24:24",
     "explanation": "Rebecca répondit au serviteur : je suis fille de Bethuel, fils de Milca et de Nachor.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-05",
@@ -5983,7 +5983,7 @@
     "reference": "Genèse 26:34-35",
     "explanation": "Ésaü prit pour femmes Judith, fille de Beéri, et Basmath, fille d'Élon, Héthiens ; elles furent un sujet d'amertume pour Isaac et Rebecca.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-06",
@@ -6005,7 +6005,7 @@
     "reference": "Genèse 24:22",
     "explanation": "Le serviteur prit un anneau d'or d'un demi-sicle, et deux bracelets du poids de dix sicles d'or.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-07",
@@ -6027,7 +6027,7 @@
     "reference": "Genèse 24:55",
     "explanation": "Le frère et la mère dirent : que la jeune fille reste avec nous une dizaine de jours ; ensuite, tu partiras.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-08",
@@ -6049,7 +6049,7 @@
     "reference": "Genèse 26:6-12",
     "explanation": "Isaac sema dans ce pays, et il recueillit cette année le centuple ; car l'Éternel le bénit.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-09",
@@ -6071,7 +6071,7 @@
     "reference": "Genèse 26:26",
     "explanation": "Abimélec vint de Guérar auprès d'Isaac, avec Ahuzath, son ami, et Picol, chef de son armée.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-6-S-10",
@@ -6093,7 +6093,7 @@
     "reference": "Genèse 24:62",
     "explanation": "Isaac était revenu du puits de Lachaï-roï, et il habitait dans le pays du midi.",
     "story": "isaac_rebecca",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-01",
@@ -6115,7 +6115,7 @@
     "reference": "Genèse 28:11-12",
     "explanation": "Jacob vit en songe une échelle appuyée sur la terre, dont le sommet touchait au ciel ; les anges de Dieu y montaient et descendaient.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-02",
@@ -6137,7 +6137,7 @@
     "reference": "Genèse 28:19",
     "explanation": "Jacob appela ce lieu Béthel, « maison de Dieu » ; la ville s'appelait auparavant Luz.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-03",
@@ -6159,7 +6159,7 @@
     "reference": "Genèse 29:18",
     "explanation": "Jacob aimait Rachel, la cadette, et proposa à Laban de le servir sept ans pour elle.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-04",
@@ -6181,7 +6181,7 @@
     "reference": "Genèse 29:18-20",
     "explanation": "Jacob servit sept années pour Rachel, et elles furent à ses yeux comme quelques jours, parce qu'il l'aimait.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-05",
@@ -6203,7 +6203,7 @@
     "reference": "Genèse 29:23-25",
     "explanation": "Laban amena Léa, l'aînée, à Jacob ; le lendemain matin, Jacob découvrit qu'il avait été trompé.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-06",
@@ -6225,7 +6225,7 @@
     "reference": "Genèse 30:22-24",
     "explanation": "Dieu se souvint de Rachel et la rendit féconde ; elle appela son fils Joseph.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-07",
@@ -6247,7 +6247,7 @@
     "reference": "Genèse 32:11",
     "explanation": "Jacob pria Dieu de le délivrer de la main d'Ésaü, son frère, qui venait à sa rencontre.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-08",
@@ -6269,7 +6269,7 @@
     "reference": "Genèse 32:28",
     "explanation": "Ton nom ne sera plus Jacob, mais Israël, car tu as lutté avec Dieu et avec des hommes, et tu as été vainqueur.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-09",
@@ -6291,7 +6291,7 @@
     "reference": "Genèse 33:4",
     "explanation": "Ésaü courut à sa rencontre, l'embrassa, se jeta à son cou et le baisa. Et ils pleurèrent.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-L-10",
@@ -6313,7 +6313,7 @@
     "reference": "Genèse 35:16-18",
     "explanation": "Rachel mourante l'appela Ben-Oni, mais son père l'appela Benjamin.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-01",
@@ -6335,7 +6335,7 @@
     "reference": "Genèse 28:18",
     "explanation": "Jacob dressa la pierre dont il avait fait son chevet pour monument, et versa de l'huile sur son sommet.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-02",
@@ -6357,7 +6357,7 @@
     "reference": "Genèse 29:10",
     "explanation": "Jacob s'approcha, roula la pierre de dessus l'ouverture du puits et abreuva le troupeau de Laban.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-03",
@@ -6379,7 +6379,7 @@
     "reference": "Genèse 29:29",
     "explanation": "Laban donna pour servante à Rachel, sa fille, Bilha, sa servante.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-04",
@@ -6401,7 +6401,7 @@
     "reference": "Genèse 29:32",
     "explanation": "Léa enfanta un premier fils et l'appela Ruben ; il est nommé premier-né de Jacob.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-05",
@@ -6423,7 +6423,7 @@
     "reference": "Genèse 30:21",
     "explanation": "Après ses six fils, Léa enfanta une fille, qu'elle appela Dina.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-06",
@@ -6445,7 +6445,7 @@
     "reference": "Genèse 31:19",
     "explanation": "Tandis que Laban était allé tondre ses brebis, Rachel déroba les théraphim de son père.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-07",
@@ -6467,7 +6467,7 @@
     "reference": "Genèse 31:34",
     "explanation": "Rachel avait mis les théraphim sous le bât du chameau et s'était assise dessus ; Laban ne trouva rien.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-08",
@@ -6489,7 +6489,7 @@
     "reference": "Genèse 32:6",
     "explanation": "Les messagers rapportèrent qu'Ésaü venait à la rencontre de Jacob avec quatre cents hommes.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-09",
@@ -6511,7 +6511,7 @@
     "reference": "Genèse 32:25",
     "explanation": "L'homme le frappa à l'emboîture de la hanche, qui se démit ; ensuite Jacob boitait de la hanche.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-M-10",
@@ -6533,7 +6533,7 @@
     "reference": "Genèse 34:25",
     "explanation": "Siméon et Lévi, frères de Dina, prirent leur épée et tuèrent tous les mâles de la ville.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-01",
@@ -6555,7 +6555,7 @@
     "reference": "Genèse 28:19",
     "explanation": "Jacob donna à ce lieu le nom de Béthel ; mais la ville s'appelait auparavant Luz.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-02",
@@ -6577,7 +6577,7 @@
     "reference": "Genèse 29:24",
     "explanation": "Laban donna pour servante à Léa, sa fille, Zilpa, sa servante.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-03",
@@ -6599,7 +6599,7 @@
     "reference": "Genèse 31:7",
     "explanation": "Jacob dit à ses femmes que leur père s'était joué de lui et avait changé dix fois son salaire.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-04",
@@ -6621,7 +6621,7 @@
     "reference": "Genèse 31:41",
     "explanation": "Vingt ans : quatorze ans pour les deux filles de Laban, et six ans pour son troupeau.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-05",
@@ -6643,7 +6643,7 @@
     "reference": "Genèse 31:47",
     "explanation": "Laban l'appela Jegar-Sahadutha, et Jacob l'appela Galed, monceau du témoignage.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-06",
@@ -6665,7 +6665,7 @@
     "reference": "Genèse 32:13-14",
     "explanation": "Pour apaiser Ésaü, Jacob prépara deux cents chèvres et vingt boucs, deux cents brebis et vingt béliers, et d'autres bêtes.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-07",
@@ -6687,7 +6687,7 @@
     "reference": "Genèse 32:30",
     "explanation": "Jacob appela ce lieu Peniel : « J'ai vu Dieu face à face, et mon âme a été sauvée. »",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-08",
@@ -6709,7 +6709,7 @@
     "reference": "Genèse 33:19",
     "explanation": "Jacob acheta la portion du champ où il avait dressé sa tente, des fils d'Hamor, pour cent kesita.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-09",
@@ -6731,7 +6731,7 @@
     "reference": "Genèse 35:8",
     "explanation": "Débora, nourrice de Rebecca, fut enterrée au-dessous de Béthel, sous le chêne des pleurs.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-7-S-10",
@@ -6753,7 +6753,7 @@
     "reference": "Genèse 35:28-29",
     "explanation": "Les jours d'Isaac furent de cent quatre-vingts ans ; Ésaü et Jacob, ses fils, l'enterrèrent.",
     "story": "jacob",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-01",
@@ -6775,7 +6775,7 @@
     "reference": "Genèse 37:3",
     "explanation": "Israël aimait Joseph plus que tous ses autres fils, et il lui fit une tunique de plusieurs couleurs.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-02",
@@ -6797,7 +6797,7 @@
     "reference": "Genèse 37:9",
     "explanation": "Joseph raconta : le soleil, la lune et onze étoiles se prosternaient devant moi.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-03",
@@ -6819,7 +6819,7 @@
     "reference": "Genèse 37:24",
     "explanation": "Ils le jetèrent dans la citerne ; elle était vide, il n'y avait point d'eau.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-04",
@@ -6841,7 +6841,7 @@
     "reference": "Genèse 37:28",
     "explanation": "Ses frères le vendirent aux Ismaélites, qui l'emmenèrent en Égypte.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-05",
@@ -6863,7 +6863,7 @@
     "reference": "Genèse 39:14-17",
     "explanation": "Joseph avait refusé ses avances ; elle garda son vêtement et l'accusa auprès de son mari.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-06",
@@ -6885,7 +6885,7 @@
     "reference": "Genèse 41:2-3",
     "explanation": "Sept vaches grasses, puis sept vaches maigres, montèrent hors du fleuve.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-07",
@@ -6907,7 +6907,7 @@
     "reference": "Genèse 41:29-30",
     "explanation": "Sept années de grande abondance seraient suivies de sept années de famine.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-08",
@@ -6929,7 +6929,7 @@
     "reference": "Genèse 41:41",
     "explanation": "Pharaon dit à Joseph : Vois, je te donne le commandement de tout le pays d'Égypte.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-09",
@@ -6951,7 +6951,7 @@
     "reference": "Genèse 43:29",
     "explanation": "Joseph jeta un regard sur Benjamin, son frère, fils de sa mère.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-L-10",
@@ -6973,7 +6973,7 @@
     "reference": "Genèse 44:2",
     "explanation": "Joseph ordonna de mettre sa coupe d'argent à l'entrée du sac du plus jeune ; elle fut trouvée chez Benjamin.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-01",
@@ -6995,7 +6995,7 @@
     "reference": "Genèse 37:21-22",
     "explanation": "Ruben dit : Ne répandez point de sang ; il voulait le délivrer et le faire retourner vers son père.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-02",
@@ -7017,7 +7017,7 @@
     "reference": "Genèse 37:26-27",
     "explanation": "Juda dit : Que gagnerons-nous à tuer notre frère ? Vendons-le aux Ismaélites.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-03",
@@ -7039,7 +7039,7 @@
     "reference": "Genèse 37:31",
     "explanation": "Ils tuèrent un bouc et plongèrent la tunique dans le sang, puis l'envoyèrent à leur père.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-04",
@@ -7061,7 +7061,7 @@
     "reference": "Genèse 37:36",
     "explanation": "Les Madianites le vendirent à Potiphar, officier de Pharaon, chef des gardes.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-05",
@@ -7083,7 +7083,7 @@
     "reference": "Genèse 40:1-3",
     "explanation": "Le chef des échansons et le chef des panetiers offensèrent Pharaon et furent enfermés là où était Joseph.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-06",
@@ -7105,7 +7105,7 @@
     "reference": "Genèse 40:12-13",
     "explanation": "Les trois sarments sont trois jours : encore trois jours, et Pharaon te rétablira dans ta charge.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-07",
@@ -7127,7 +7127,7 @@
     "reference": "Genèse 41:50-52",
     "explanation": "Avant la famine, Asnath enfanta à Joseph Manassé, le premier-né, puis Éphraïm.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-08",
@@ -7149,7 +7149,7 @@
     "reference": "Genèse 42:3-4",
     "explanation": "Dix frères de Joseph descendirent ; Jacob garda Benjamin auprès de lui.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-09",
@@ -7171,7 +7171,7 @@
     "reference": "Genèse 42:24",
     "explanation": "Joseph prit parmi eux Siméon et le fit enchaîner sous leurs yeux, jusqu'au retour avec Benjamin.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-M-10",
@@ -7193,7 +7193,7 @@
     "reference": "Genèse 47:27",
     "explanation": "Israël habita dans le pays d'Égypte, dans le pays de Gosen ; ils y furent féconds et multiplièrent.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-01",
@@ -7215,7 +7215,7 @@
     "reference": "Genèse 37:2",
     "explanation": "Joseph, âgé de dix-sept ans, faisait paître le troupeau avec ses frères.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-02",
@@ -7237,7 +7237,7 @@
     "reference": "Genèse 37:17",
     "explanation": "Un homme lui dit qu'ils étaient partis pour Dothan ; Joseph les y trouva.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-03",
@@ -7259,7 +7259,7 @@
     "reference": "Genèse 37:28",
     "explanation": "Ils le vendirent pour vingt sicles d'argent aux Ismaélites, qui l'emmenèrent en Égypte.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-04",
@@ -7281,7 +7281,7 @@
     "reference": "Genèse 38:27-30",
     "explanation": "Un fil cramoisi fut attaché à la main de Zérach, mais Pérets sortit le premier.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-05",
@@ -7303,7 +7303,7 @@
     "reference": "Genèse 41:45",
     "explanation": "Pharaon appela Joseph du nom de Tsaphnath-Paenéach et lui donna une femme.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-06",
@@ -7325,7 +7325,7 @@
     "reference": "Genèse 41:45",
     "explanation": "Pharaon donna pour femme à Joseph Asnath, fille de Poti-Phéra, prêtre d'On.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-07",
@@ -7347,7 +7347,7 @@
     "reference": "Genèse 41:46",
     "explanation": "Joseph était âgé de trente ans lorsqu'il se présenta devant Pharaon, roi d'Égypte.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-08",
@@ -7369,7 +7369,7 @@
     "reference": "Genèse 46:27",
     "explanation": "Avec Joseph et ses deux fils, le total des personnes de la famille de Jacob en Égypte était de soixante-dix.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-09",
@@ -7391,7 +7391,7 @@
     "reference": "Genèse 48:14",
     "explanation": "Israël posa sa main droite sur Éphraïm, le plus jeune, et la gauche sur Manassé, le premier-né.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   },
   {
     "id": "AV-8-S-10",
@@ -7413,6 +7413,6 @@
     "reference": "Genèse 50:26",
     "explanation": "Joseph mourut, âgé de cent dix ans ; on l'embauma et on le mit dans un cercueil en Égypte.",
     "story": "joseph",
-    "status": "brouillon"
+    "status": "valide"
   }
 ]

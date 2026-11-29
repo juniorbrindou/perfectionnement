@@ -473,3 +473,41 @@ Dans chaque étape, le joueur choisit **Questions du Scribe** ou **Duel contre l
 - **Contenu** : 240 questions sur la Genèse (`AV-<étape>-<L|M|S>-<nn>`, 10 par difficulté et par étape), rédigées
   par lot et vérifiées sur la Louis Segond (`tools` : pas de script, voir l'historique), toutes en brouillon.
 
+## Défi direct, Berger, musiques, questions validées : 2026-11-29 (0.8.2)
+
+**Questions de l'Aventure.** Les 240 cartes `AV-*` passent de `brouillon` à `valide`, sur le serveur (back-office,
+action `statut`) et dans `data/en_ligne/cartes.json`. Les 15 cartes signalées ont été relues avec le texte
+Louis Segond : aucune correction.
+
+**Défi direct (PRD §6.4, serveur déployé).**
+- RPC `salon` `defier { joueur }` : les deux joueurs sont membres du même salon, le défié est connecté. Le serveur
+  crée une partie `salon` marquée `defi` (le défiant entre d'abord, seul le défié peut le rejoindre) et envoie au
+  défié la notification 101 (`matchId`, pseudo, salon, mise, délai).
+- Le défié a **60 s** (`DEFI_ATTENTE_S`). `refuser_defi { matchId }` annule par `matchSignal`. Le départ du
+  défiant annule aussi. Raisons d'annulation : `defi_refuse`, `defi_sans_reponse`, `defi_annule`.
+- « Connecté » = `user.online` de Nakama : une liaison temps réel est ouverte. La fiche (`voir`) donne aux seuls
+  membres `joueur` et `enLigne` pour chaque membre.
+
+**Berger, le minimum (PRD §6.5).** `exclure { id, joueur }` : le Berger retire un membre, qui reçoit la
+notification 102 et peut redemander à entrer. Renommer, la modération (PRD §10) : à discuter.
+
+Vérifié depuis l'adresse publique avec deux comptes de test, supprimés depuis :
+- défi refusé tant que le membre est hors ligne ;
+- notification reçue ;
+- refus, puis partie annulée chez le défiant ;
+- défi accepté, puis partie lancée en mode salon, puis abandon réglé ;
+- exclusion refusée à un non-Berger ;
+- exclusion faite par le Berger, notification reçue.
+
+**Application.**
+- La liaison temps réel s'ouvre dès la connexion et se rouvre après une coupure ou un retour au premier plan.
+  Elle est fermée et rouverte quand le compte change.
+- Un défi reçu ouvre une fenêtre « Accepter / Refuser » sur n'importe quel écran (`lib/ui/salons/challenges.dart`).
+  Il est refusé d'office si le joueur est déjà en partie.
+- Sur la fiche du salon : « Défier » pour un membre connecté, un point gris pour un membre hors ligne, et
+  « Retirer » pour le Berger.
+- Les raisons d'annulation sont écrites en clair : avant, le code brut s'affichait.
+- **Choix des musiques** (comme la version Godot) : tout fichier `assets/sons/musique/musique_xx.mp3` apparaît dans
+  le profil. Le joueur coche ses préférées, qui s'enchaînent au hasard ; si aucune n'est cochée, toutes jouent.
+  Il n'y a encore qu'**une seule piste**.
+

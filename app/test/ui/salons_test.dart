@@ -60,4 +60,29 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Continuer'), findsOneWidget);
   });
+
+  testWidgets('salon : défier un membre connecté, le Berger peut retirer un membre', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2220); // 360 points de large
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(loadFonts);
+    const preview = SalonInfo(
+      id: 's1',
+      name: 'Les Béréens',
+      theme: 'fete',
+      members: 3,
+      member: true,
+      isShepherd: true,
+      ranking: [
+        SalonRank('Marthe_de_Béthanie', 40, ['heros'], false, player: 'b', online: true),
+        SalonRank('Moi', 20, ['berger', 'sentinelle'], true, player: 'a', online: true),
+        SalonRank('Timothée', 0, [], false, player: 'c'),
+      ],
+    );
+    await show(tester, const SalonPage(id: 's1', preview: preview), 'salon_defi');
+    expect(find.text('Défier'), findsOneWidget, reason: 'seul le membre connecté peut être défié');
+    expect(find.byTooltip('Hors ligne'), findsOneWidget);
+    expect(find.byTooltip('Retirer du salon'), findsNWidgets(2), reason: 'le Berger ne se retire pas lui-même');
+    expect(tester.takeException(), isNull);
+  });
 }

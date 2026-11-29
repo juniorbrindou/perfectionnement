@@ -114,6 +114,7 @@ class Online {
       await _saveSession();
       await refreshAccount();
       _setConnection(Connection.online);
+      onConnected?.call();
       unawaited(loadReglages());
       unawaited(loadPhoneCards());
       unawaited(claimBread());
@@ -332,9 +333,16 @@ class Online {
   }
 
   /// Bascule sur un autre compte : rien de l'ancien ne doit rester affiché.
+  /// Appelé quand le compte du téléphone change (liaison temps réel à rouvrir).
+  Future<void> Function()? onAccountChanged;
+
+  /// Appelé une fois connecté au serveur.
+  void Function()? onConnected;
+
   Future<void> _adopt(Session session) async {
     _session = session;
     await _saveSession();
+    unawaited(onAccountChanged?.call());
     wallet = {};
     email = '';
     googleLinked = false;

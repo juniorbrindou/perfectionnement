@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 
 /// Bulle de message au milieu de l'écran, qui s'efface seule.
-void showToast(BuildContext context, String text) {
-  final overlay = Overlay.of(context);
+void showToast(BuildContext context, String text) => showToastOn(Overlay.of(context), text);
+
+/// Même bulle, posée sur un calque donné (hors des écrans : défis reçus).
+void showToastOn(OverlayState overlay, String text) {
   late final OverlayEntry entry;
   entry = OverlayEntry(builder: (_) => _Toast(text, onDone: () => entry.remove()));
   overlay.insert(entry);

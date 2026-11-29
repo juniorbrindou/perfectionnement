@@ -23,7 +23,10 @@ class DuelMatchScreen extends StatefulWidget {
   /// La partie affichée (le duel en ligne par défaut).
   final MatchSource? source;
 
-  const DuelMatchScreen({super.key, this.source});
+  /// Défi direct : pseudo du membre défié, montré pendant l'attente de sa réponse.
+  final String? challenged;
+
+  const DuelMatchScreen({super.key, this.source, this.challenged});
 
   @override
   State<DuelMatchScreen> createState() => _DuelMatchScreenState();
@@ -211,6 +214,11 @@ class _DuelMatchScreenState extends State<DuelMatchScreen> with SingleTickerProv
         'resultat' => _result(k),
         'finie' => _end(k),
         'annulee' => _cancelled(k),
+        _ when widget.challenged != null => ValueListenableBuilder(
+            valueListenable: _clock,
+            builder: (_, left, _) =>
+                _waiting(k, 'Défi envoyé à ${widget.challenged}.\nIl reste ${left.ceil()} s pour répondre.'),
+          ),
         _ => _waiting(k, 'En attente de l’adversaire…'),
       };
 
@@ -687,7 +695,7 @@ class _DuelMatchScreenState extends State<DuelMatchScreen> with SingleTickerProv
             Text('Partie annulée', style: titleStyle(32 * k, Palette.gold)),
             SizedBox(height: 8 * k),
             Text(
-              '${_v['annulation'] ?? ''}'.isEmpty ? 'La partie n’a pas pu commencer.' : '${_v['annulation']}',
+              cancelReason('${_v['annulation'] ?? ''}', widget.challenged),
               textAlign: TextAlign.center,
               style: bodyStyle(15 * k, paleText),
             ),
@@ -816,4 +824,21 @@ class _RevealPanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Raison d'une partie annulée, telle que le serveur l'envoie (server/src/duel_en_ligne.ts).
+String cancelReason(String code, [String? challenged]) {
+  final who = challenged ?? 'Ton adversaire';
+  return switch (code) {
+    '' => 'La partie n’a pas pu commencer.',
+    'defi_refuse' => '$who a refusé le défi.',
+    'defi_sans_reponse' => '$who n’a pas répondu au défi.',
+    'defi_annule' => 'Le défi a été retiré.',
+    'adversaire_absent' => 'Ton adversaire n’est pas arrivé.',
+    'createur_parti' => 'Le joueur qui t’a invité est parti.',
+    'personne' => 'Personne n’a rejoint la partie.',
+    'deux_deconnectes' => 'Les deux joueurs ont perdu la connexion. Les mises sont rendues.',
+    'talents' => 'Un joueur n’avait plus assez de talents.',
+    _ => code.contains(' ') ? code : 'La partie n’a pas pu commencer.',
+  };
 }

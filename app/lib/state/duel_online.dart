@@ -6,6 +6,35 @@ import 'package:nakama/nakama.dart';
 
 import 'online.dart';
 
+/// Défi direct reçu d'un membre du salon (notification 101 du serveur, server/src/salons.ts).
+class Challenge {
+  final String matchId;
+  final String from;
+  final String salon;
+  final String difficulty;
+  final int stake;
+  final int seconds;
+  final DateTime at;
+
+  Challenge(this.matchId, this.from, this.salon, this.difficulty, this.stake, this.seconds, this.at);
+
+  static Challenge? parse(String? content, DateTime at) {
+    try {
+      final d = jsonDecode(content ?? '') as Map;
+      final id = '${d['matchId'] ?? ''}';
+      if (id.isEmpty) return null;
+      int n(Object? v, int f) => v is num ? v.toInt() : f;
+      return Challenge(id, '${d['pseudo'] ?? ''}', '${d['nom'] ?? ''}', '${d['difficulte'] ?? 'lait'}', n(d['mise'], 0),
+          n(d['delai'], 60), at);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Secondes restantes pour répondre.
+  int get left => seconds - DateTime.now().difference(at).inSeconds;
+}
+
 /// Messages du duel en ligne (server/src/duel_en_ligne.ts).
 abstract final class DuelOp {
   static const depart = 1;
@@ -60,6 +89,42 @@ class DuelOnline extends MatchSource {
 
   bool get searching => _ticket.isNotEmpty;
 
+  /// Défis reçus (le joueur accepte ou refuse).
+  final _challenges = StreamController<Challenge>.broadcast();
+  Stream<Challenge> get onChallenge => _challenges.stream;
+
+  /// Exclu de son salon par le Berger (notification 102) : le nom du salon.
+  final _excluded = StreamController<String>.broadcast();
+  Stream<String> get onExcluded => _excluded.stream;
+
+  /// Faux pendant que l'application est en arrière-plan : la liaison n'est pas rouverte.
+  bool _foreground = true;
+
+  /// Ouvre la liaison temps réel (le joueur apparaît connecté et reçoit les défis).
+  Future<bool> connect() => _ready();
+
+  /// Nouveau compte sur le téléphone : la liaison est rouverte avec la nouvelle session.
+  Future<void> reset() async {
+    final old = _socket;
+    for (final s in _subs) {
+      s.cancel();
+    }
+    _subs.clear();
+    _socket = null;
+    _ticket = '';
+    _socketCount++; // La fermeture de l'ancienne liaison est ignorée par _onClosed.
+    try {
+      await old?.close();
+    } catch (_) {}
+    await connect();
+  }
+
+  /// Premier plan ou arrière-plan (cycle de vie de l'application).
+  void setForeground(bool on) {
+    _foreground = on;
+    if (on && _socket == null) connect();
+  }
+
   Future<bool> _ready() async {
     if (_socket != null) return true;
     final token = await Online.instance.sessionToken();
@@ -77,7 +142,8 @@ class DuelOnline extends MatchSource {
     _socket = socket;
     _subs
       ..add(socket.onMatchmakerMatched.listen(_onMatched))
-      ..add(socket.onMatchData.listen(_onData));
+      ..add(socket.onMatchData.listen(_onData))
+      ..add(socket.onNotifications.listen(_onNotification));
     return true;
   }
 
@@ -176,6 +242,17 @@ class DuelOnline extends MatchSource {
     }
   }
 
+  void _onNotification(Notification n) {
+    if (n.code == 101) {
+      final c = Challenge.parse(n.content, DateTime.now());
+      if (c != null) _challenges.add(c);
+    } else if (n.code == 102) {
+      try {
+        _excluded.add('${(jsonDecode(n.content ?? '') as Map)['nom'] ?? ''}');
+      } catch (_) {}
+    }
+  }
+
   void _onData(MatchData d) {
     if (d.matchId != matchId || d.opCode != DuelOp.vue) return;
     try {
@@ -200,7 +277,13 @@ class DuelOnline extends MatchSource {
     _subs.clear();
     _socket = null;
     _ticket = '';
-    if (matchId.isEmpty || linkLost) return;
+    if (matchId.isEmpty) {
+      // Hors partie : la liaison est rouverte (défis), sauf en arrière-plan.
+      await Future.delayed(const Duration(seconds: 5));
+      if (_socket == null && _foreground && matchId.isEmpty) connect();
+      return;
+    }
+    if (linkLost) return;
     linkLost = true;
     notifyListeners();
     for (var i = 0; i < reconnectTries && matchId.isNotEmpty; i++) {

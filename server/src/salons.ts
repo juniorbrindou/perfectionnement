@@ -8,6 +8,10 @@
 //   voir { id }                           → fiche (et demandes reçues si l'on est le Berger)
 //   creer { nom, devise, couleur, theme, difficulte, contenu }
 //   demander { id }   annuler_demande   repondre { id, joueur, accepte }   quitter
+//   exclure { id, joueur }                → le Berger retire un membre (PRD §6.5)
+//   defier { joueur }                     → défi direct d'un membre connecté (PRD §6.4) : { matchId } ;
+//                                           le défié reçoit une notification (code 101)
+//   refuser_defi { matchId }              → le défié refuse : la partie est annulée
 //
 // Stockage : chaque salon appartient à l'utilisateur système (collection « salons », clé = id) ;
 // chaque joueur garde son lien (collection « joueur », clé « salon » : { salon, demande }).
@@ -157,13 +161,20 @@ function resumeSalon(s: Salon): any {
   };
 }
 
-function ficheSalon(s: Salon, userId: string, lien: LienSalon): any {
+/** Fiche d'un salon. Les membres voient qui est connecté (défi direct) ; `enLigne` : userId → vrai. */
+function ficheSalon(s: Salon, userId: string, lien: LienSalon, enLigne?: { [userId: string]: boolean }): any {
   const f = resumeSalon(s);
   f.mise = mise("duel", s.difficulte);
-  f.classement = classementSalon(s).map(function (m) {
-    return { pseudo: m.pseudo, score: m.score, roles: rolesSalon(s, m.userId), moi: m.userId === userId };
-  });
   f.membre = membreIndex(s, userId) >= 0;
+  const membre = f.membre;
+  f.classement = classementSalon(s).map(function (m) {
+    const r: any = { pseudo: m.pseudo, score: m.score, roles: rolesSalon(s, m.userId), moi: m.userId === userId };
+    if (membre) {
+      r.joueur = m.userId;
+      r.enLigne = !!(enLigne && enLigne[m.userId]);
+    }
+    return r;
+  });
   f.estBerger = s.berger === userId;
   f.demandeEnvoyee = lien.demande === s.id;
   f.autreSalon = lien.salon !== "" && lien.salon !== s.id;
@@ -282,7 +293,55 @@ const rpcSalon: nkruntime.RpcFunction = function (ctx, logger, nk, payload) {
 
   if (action === "voir") {
     const s = salonExistant(nk, d.id).salon;
-    return JSON.stringify(ficheSalon(s, moi, lireLien(nk, moi).lien));
+    return JSON.stringify(ficheSalon(s, moi, lireLien(nk, moi).lien, membresEnLigne(nk, s, moi)));
+  }
+
+  if (action === "exclure") {
+    const { salon: s, version } = salonExistant(nk, d.id);
+    if (s.berger !== moi) throw refus("Seul le Berger peut exclure un membre.", nkruntime.Codes.PERMISSION_DENIED);
+    const joueur = String(d.joueur || "");
+    if (joueur === moi) throw refus("Le Berger ne s'exclut pas : il quitte le salon.", nkruntime.Codes.INVALID_ARGUMENT);
+    if (membreIndex(s, joueur) < 0) throw refus("Ce joueur n'est plus membre du salon.", nkruntime.Codes.NOT_FOUND);
+    retirerMembre(s, joueur);
+    const l = lireLien(nk, joueur);
+    const ecritures = [ecritureSalon(s, version)];
+    if (l.lien.salon === s.id) ecritures.push(ecritureLien(joueur, { salon: "", demande: l.lien.demande }, l.version));
+    nk.storageWrite(ecritures);
+    try {
+      nk.notificationSend(joueur, "Retiré du salon", { salon: s.id, nom: s.nom }, 102, SYSTEME, true);
+    } catch (e) { logger.warn("Notification d'exclusion : %s", String(e)); }
+    return JSON.stringify(ficheSalon(s, moi, lireLien(nk, moi).lien, membresEnLigne(nk, s, moi)));
+  }
+
+  if (action === "defier") {
+    exigerCompte(nk, moi);
+    const l = lireLien(nk, moi);
+    if (!l.lien.salon) throw refus("Rejoins d'abord un salon.", nkruntime.Codes.FAILED_PRECONDITION);
+    const s = salonExistant(nk, l.lien.salon).salon;
+    const joueur = String(d.joueur || "");
+    const probleme = problemeDefi(s, moi, joueur, membresEnLigne(nk, s, moi));
+    if (probleme) throw refus(probleme, nkruntime.Codes.FAILED_PRECONDITION);
+    const somme = mise("duel", s.difficulte);
+    if (talentsDe(nk, moi) < somme) throw refus("Pas assez de talents pour cette mise.");
+    const matchId = nk.matchCreate(MODULE_DUEL, {
+      mode: "salon", difficulte: s.difficulte, salon: s.id, defi: "1", createur: moi, attendus: moi + "," + joueur,
+    });
+    const pseudo = s.membres[membreIndex(s, moi)].pseudo;
+    try {
+      nk.notificationSend(joueur, pseudo + " te défie", {
+        matchId: matchId, salon: s.id, nom: s.nom, pseudo: pseudo, difficulte: s.difficulte, mise: somme, delai: DEFI_ATTENTE_S,
+      }, 101, moi, false);
+    } catch (e) {
+      logger.warn("Notification de défi : %s", String(e));
+      nk.matchSignal(matchId, "refus:" + joueur);
+      throw refus("Le défi n'a pas pu être envoyé.");
+    }
+    return JSON.stringify({ matchId: matchId, mise: somme, delai: DEFI_ATTENTE_S });
+  }
+
+  if (action === "refuser_defi") {
+    try { nk.matchSignal(String(d.matchId || ""), "refus:" + moi); } catch (e) { /* partie déjà finie */ }
+    return JSON.stringify({ ok: true });
   }
 
   if (action === "creer") {
@@ -364,6 +423,25 @@ const rpcSalon: nkruntime.RpcFunction = function (ctx, logger, nk, payload) {
 
   throw refus("Action inconnue : " + action, nkruntime.Codes.INVALID_ARGUMENT);
 };
+
+/** "" si `moi` peut défier `joueur` dans ce salon, sinon la raison. */
+function problemeDefi(s: Salon, moi: string, joueur: string, enLigne: { [userId: string]: boolean }): string {
+  if (joueur === moi) return "Tu ne peux pas te défier toi-même.";
+  if (membreIndex(s, moi) < 0) return "Tu n'es pas membre de ce salon.";
+  if (membreIndex(s, joueur) < 0) return "Ce joueur n'est pas membre de ton salon.";
+  if (!enLigne[joueur]) return "Ce joueur n'est pas connecté.";
+  return "";
+}
+
+/** Membres connectés (une connexion temps réel ouverte), pour les seuls membres du salon. */
+function membresEnLigne(nk: nkruntime.Nakama, s: Salon, moi: string): { [userId: string]: boolean } {
+  const r: { [userId: string]: boolean } = {};
+  if (membreIndex(s, moi) < 0) return r;
+  try {
+    nk.usersGetId(s.membres.map(function (m) { return m.userId; })).forEach(function (u) { r[u.userId] = !!u.online; });
+  } catch (e) { /* inconnu : personne n'est montré connecté */ }
+  return r;
+}
 
 function retirerDemande(nk: nkruntime.Nakama, salonId: string, userId: string): void {
   const l = lireSalon(nk, salonId);

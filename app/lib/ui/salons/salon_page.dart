@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../state/duel_online.dart';
 import '../../state/online.dart';
 import '../../state/salons.dart';
 import '../game/table.dart';
@@ -7,6 +8,7 @@ import '../theme.dart';
 import '../toast.dart';
 import 'salon_theme.dart';
 import 'salons_screen.dart';
+import '../online/duel_match_screen.dart';
 import '../online/online_screen.dart';
 
 /// La fiche d'un salon, dans le thème choisi par son Berger : demander à rejoindre, attendre
@@ -58,6 +60,44 @@ class _SalonPageState extends State<SalonPage> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Défi direct (PRD §6.4) : la partie est créée, on l'attend jusqu'à la réponse du défié.
+  Future<void> _challenge(SalonRank r) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final id = await Salons.challenge(r.player);
+      final error = await DuelOnline.instance.join(id);
+      if (!mounted) return;
+      if (error != null) {
+        showToast(context, error);
+        return;
+      }
+      setState(() => _busy = false);
+      await Navigator.of(context).push(MaterialPageRoute(builder: (_) => DuelMatchScreen(challenged: r.name)));
+      if (mounted) _load(); // Les scores ont pu changer.
+    } catch (e) {
+      if (mounted) showToast(context, Online.describe(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Le Berger retire un membre (PRD §6.5).
+  Future<void> _exclude(SalonInfo s, SalonRank r) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text('Retirer ${r.name} ?'),
+        content: const Text('Ce membre quitte le salon et perd son score de salon. Une nouvelle demande reste possible.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annuler')),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Retirer')),
+        ],
+      ),
+    );
+    if (ok == true) await _act(() => Salons.exclude(s.id, r.player));
   }
 
   Future<void> _leave() async {
@@ -203,7 +243,8 @@ class _SalonPageState extends State<SalonPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(r.me ? '${r.name} (toi)' : r.name, style: bodyStyle(13.5 * k, textColor, weight: 900)),
+                          Text(r.me ? '${r.name} (toi)' : r.name,
+                              maxLines: 1, overflow: TextOverflow.ellipsis, style: bodyStyle(13.5 * k, textColor, weight: 900)),
                           if (r.roleLabel.isNotEmpty)
                             Text(
                               r.roleLabel,
@@ -213,6 +254,19 @@ class _SalonPageState extends State<SalonPage> {
                       ),
                     ),
                     Text('${r.score} pts', style: bodyStyle(12 * k, t.soft)),
+                    if (s.member && !r.me && r.player.isNotEmpty) ...[
+                      SizedBox(width: 8 * k),
+                      _challengeChip(r, t, k),
+                    ],
+                    if (s.isShepherd && !r.me && r.player.isNotEmpty)
+                      IconButton(
+                        tooltip: 'Retirer du salon',
+                        visualDensity: VisualDensity.compact,
+                        padding: EdgeInsets.zero,
+                        constraints: BoxConstraints.tightFor(width: 32 * k, height: 32 * k),
+                        onPressed: _busy ? null : () => _exclude(s, r),
+                        icon: Icon(Icons.person_remove_alt_1_rounded, size: 19 * k, color: t.soft),
+                      ),
                   ],
                 ),
               ),
@@ -222,6 +276,44 @@ class _SalonPageState extends State<SalonPage> {
               child: CircularProgressIndicator(color: t.accent, strokeWidth: 2),
             ),
         ],
+      ),
+    );
+  }
+
+  /// « Défier » pour un membre connecté ; sinon, un point gris « hors ligne ».
+  Widget _challengeChip(SalonRank r, SalonTheme t, double k) {
+    if (!r.online) {
+      return Tooltip(
+        message: 'Hors ligne',
+        child: Container(
+          width: 9 * k,
+          height: 9 * k,
+          margin: EdgeInsets.symmetric(horizontal: 6 * k),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: t.soft.withValues(alpha: 0.45)),
+        ),
+      );
+    }
+    return Material(
+      color: t.accent,
+      borderRadius: BorderRadius.circular(12 * k),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12 * k),
+        onTap: _busy ? null : () => _challenge(r),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10 * k, vertical: 5 * k),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 7 * k,
+                height: 7 * k,
+                decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF6BE38B)),
+              ),
+              SizedBox(width: 5 * k),
+              Text('Défier', style: bodyStyle(12 * k, t.dark ? const Color(0xFF241405) : Colors.white, weight: 900)),
+            ],
+          ),
+        ),
       ),
     );
   }

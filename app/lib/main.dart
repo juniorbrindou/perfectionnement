@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'state/duel_online.dart';
 import 'state/online.dart';
+import 'ui/salons/challenges.dart';
 import 'ui/home_screen.dart';
 import 'ui/theme.dart';
 import 'state/sound.dart';
@@ -23,9 +25,15 @@ void main() async {
   await Sound.instance.start();
   await Session.instance.loadIllustrations();
   runApp(const PerfectionnementApp());
+  // Liaison temps réel ouverte dès la connexion : le joueur apparaît connecté et reçoit les défis.
+  Online.instance
+    ..onConnected = DuelOnline.instance.connect
+    ..onAccountChanged = DuelOnline.instance.reset;
   // Compte gardé sur le téléphone, puis connexion au serveur en invité.
   Online.instance.start();
 }
+
+final _navigator = GlobalKey<NavigatorState>();
 
 class PerfectionnementApp extends StatelessWidget {
   const PerfectionnementApp({super.key});
@@ -33,6 +41,8 @@ class PerfectionnementApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
         title: 'Perfectionnement',
+        navigatorKey: _navigator,
+        builder: (context, child) => Challenges(navigator: _navigator, child: child!),
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Palette.gold, brightness: Brightness.dark),

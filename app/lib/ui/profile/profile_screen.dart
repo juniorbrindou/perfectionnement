@@ -168,6 +168,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (player.isKnown) _progress(u),
       SizedBox(height: 10 * u),
       _sounds(u),
+      _musics(u),
       SizedBox(height: 6 * u),
       if (_renaming)
         _rename(u)
@@ -397,6 +398,50 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ],
         ),
+      );
+
+  /// Musiques préférées : on coche celles qu'on veut entendre (aucune cochée : toutes).
+  Widget _musics(double u) => ListenableBuilder(
+        listenable: Sound.instance,
+        builder: (context, _) {
+          final s = Sound.instance;
+          if (!s.musicOn || s.tracks.isEmpty) return const SizedBox.shrink();
+          return Container(
+            margin: EdgeInsets.only(top: 10 * u),
+            padding: EdgeInsets.fromLTRB(14 * u, 10 * u, 14 * u, 12 * u),
+            decoration: _panel(u, const Color(0x0FFFFFFF), 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text('Mes musiques', style: titleStyle(17 * u, Palette.gold)),
+                SizedBox(height: 4 * u),
+                Text('Coche tes préférées : elles s\'enchaînent au hasard. Aucune cochée : toutes.',
+                    style: bodyStyle(12 * u, _pale, weight: 800)),
+                SizedBox(height: 8 * u),
+                Wrap(
+                  spacing: 8 * u,
+                  runSpacing: 8 * u,
+                  children: [
+                    for (final t in s.tracks)
+                      FilterChip(
+                        selected: s.isFavorite(t),
+                        onSelected: (on) => s.setFavorite(t, on),
+                        showCheckmark: false,
+                        avatar: Icon(s.current == t ? Icons.volume_up_rounded : Icons.music_note_rounded,
+                            size: 16 * u, color: s.isFavorite(t) ? Palette.ink : _pale),
+                        label: Text(Sound.trackTitle(t),
+                            style: titleStyle(14 * u, s.isFavorite(t) ? Palette.ink : _pale)),
+                        backgroundColor: _field,
+                        selectedColor: Palette.gold,
+                        side: BorderSide(color: s.isFavorite(t) ? const Color(0xFFFFE9A8) : const Color(0x38FFFFFF)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12 * u)),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        },
       );
 
   Widget _progress(double u) {

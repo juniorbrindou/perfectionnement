@@ -64,7 +64,8 @@ class SalonInfo {
       stake: _int(d['mise']),
       ranking: [
         for (final r in (d['classement'] as List? ?? const []))
-          SalonRank('${r['pseudo']}', _int(r['score']), [for (final x in (r['roles'] as List? ?? const [])) '$x'], r['moi'] == true),
+          SalonRank('${r['pseudo']}', _int(r['score']), [for (final x in (r['roles'] as List? ?? const [])) '$x'], r['moi'] == true,
+              player: '${r['joueur'] ?? ''}', online: r['enLigne'] == true),
       ],
       member: d['membre'] == true,
       isShepherd: d['estBerger'] == true,
@@ -95,7 +96,11 @@ class SalonRank {
   final List<String> roles;
   final bool me;
 
-  const SalonRank(this.name, this.score, this.roles, this.me);
+  /// Membres seulement : identifiant du joueur et connexion en cours (défi direct).
+  final String player;
+  final bool online;
+
+  const SalonRank(this.name, this.score, this.roles, this.me, {this.player = '', this.online = false});
 
   String get roleLabel => [
         if (roles.contains('berger')) 'Berger',
@@ -142,6 +147,19 @@ abstract final class Salons {
   static Future<SalonInfo> request(String id) async => SalonInfo.fromJson(await _call('demander', {'id': id}));
   static Future<void> cancelRequest() => _call('annuler_demande');
   static Future<void> leave() => _call('quitter');
+
+  /// Le Berger retire un membre.
+  static Future<SalonInfo> exclude(String id, String player) async =>
+      SalonInfo.fromJson(await _call('exclure', {'id': id, 'joueur': player}));
+
+  /// Défi direct d'un membre connecté : identifiant de la partie à rejoindre aussitôt.
+  static Future<String> challenge(String player) async => '${(await _call('defier', {'joueur': player}))['matchId']}';
+
+  static Future<void> refuseChallenge(String matchId) async {
+    try {
+      await _call('refuser_defi', {'matchId': matchId});
+    } catch (_) {}
+  }
 
   static Future<SalonInfo> answer(String id, String player, bool accept) async =>
       SalonInfo.fromJson(await _call('repondre', {'id': id, 'joueur': player, 'accepte': accept}));

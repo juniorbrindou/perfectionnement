@@ -32,6 +32,7 @@ let RECONNEXION_S = 30;       // PRD §3.4
 let REVANCHE_S = 15;
 const ARRIVEE_S = 20;           // duel rapide : les deux joueurs doivent arriver dans ce délai
 const ATTENTE_AMI_S = 10 * 60;  // une partie entre amis attend son invité au plus 10 minutes
+const DEFI_ATTENTE_S = 60;      // défi direct dans un salon : le défié a une minute pour accepter
 const MARGE_DIRECT_MS = 1000;   // retard réseau toléré avant de jouer à la place d'un joueur
 const TICS_PAR_SECONDE = 5;
 const ALPHABET_CODE = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -56,6 +57,7 @@ interface PartieDuel {
   createur: string;
   pseudoCreateur: string;
   attendus: string[];    // duel rapide : les deux joueurs trouvés par le matchmaker
+  defi: boolean;         // salon : défi direct d'un membre (attendus : le défiant puis le défié)
   etape: string;         // attente, depart, annonce, choisir, repondre, resultat, finie, annulee
   joueurs: JoueurDuel[]; // indices du duel, dans l'ordre d'arrivée
   duel: EtatDuel | null;
@@ -80,7 +82,7 @@ interface EffetDuel { type: string; }  // demarrer, regler, rembourser, revanche
 function nouvellePartieDuel(mode: string, difficulte: string, code: string, createur: string, attendus: string[], maintenant: number): PartieDuel {
   return {
     mode: mode, salon: "", contenu: null, code: code, difficulte: difficulte, mise: mise("duel", difficulte), createur: createur,
-    pseudoCreateur: "", attendus: attendus, etape: "attente", joueurs: [], duel: null, depart: null,
+    pseudoCreateur: "", attendus: attendus, defi: false, etape: "attente", joueurs: [], duel: null, depart: null,
     echeance: 0, pauseReste: -1, coup: null, continuer: [false, false], revanche: [false, false],
     fin: null, misesPrelevees: false, raisonAnnulation: "", creee: maintenant, version: 0, presences: {},
   };
@@ -118,6 +120,8 @@ function accepterArrivee(p: PartieDuel, userId: string): string {
   if (p.joueurs.length >= 2) return "La partie est complète.";
   if (p.mode === "rapide" && p.attendus.indexOf(userId) < 0) return "Cette partie ne t'attend pas.";
   if (p.mode === "ami" && p.joueurs.length === 0 && userId !== p.createur) return "La partie n'est pas encore ouverte.";
+  if (p.defi && p.attendus.indexOf(userId) < 0) return "Ce défi ne t'est pas adressé.";
+  if (p.defi && p.joueurs.length === 0 && userId !== p.createur) return "Ce défi n'est plus valable.";
   return "";
 }
 
@@ -295,7 +299,7 @@ function departJoueurDuel(p: PartieDuel, userId: string, maintenant: number): Ef
   p.joueurs[i].present = false;
   p.joueurs[i].absentDepuis = maintenant;
   p.version++;
-  if (p.etape === "attente") return annulerDuel(p, p.mode === "ami" ? "createur_parti" : "adversaire_absent");
+  if (p.etape === "attente") return annulerDuel(p, p.mode === "ami" ? "createur_parti" : p.defi ? "defi_annule" : "adversaire_absent");
   if (enJeu(p)) {
     if (p.pauseReste < 0) p.pauseReste = p.echeance > 0 ? Math.max(0, p.echeance - maintenant) : 0;
     return [];
@@ -308,8 +312,9 @@ function departJoueurDuel(p: PartieDuel, userId: string, maintenant: number): Ef
 function ticDuel(p: PartieDuel, maintenant: number, alea: Alea): EffetDuel[] {
   if (p.etape === "annulee") return [{ type: "terminer" }];
   if (p.etape === "attente") {
-    const limite = p.mode === "ami" ? ATTENTE_AMI_S : ARRIVEE_S;
-    return maintenant - p.creee > limite * 1000 ? annulerDuel(p, p.mode === "ami" ? "personne" : "adversaire_absent") : [];
+    const limite = p.mode === "ami" ? ATTENTE_AMI_S : p.defi ? DEFI_ATTENTE_S : ARRIVEE_S;
+    const raison = p.mode === "ami" ? "personne" : p.defi ? "defi_sans_reponse" : "adversaire_absent";
+    return maintenant - p.creee > limite * 1000 ? annulerDuel(p, raison) : [];
   }
   if (enJeu(p)) {
     const a = absents(p);
@@ -427,7 +432,10 @@ function vueDuel(p: PartieDuel, i: number, maintenant: number): any {
     continuer: p.etape === "resultat" ? { moi: p.continuer[i], adversaire: p.continuer[j] } : null,
     // Cartes détruites : toutes trouvées, donc révélées aux deux joueurs (moi, puis l'adversaire).
     detruites: duel !== null ? [duel.detruites[i].map(carteComplete), duel.detruites[j].map(carteComplete)] : [[], []],
-    temps: Math.max(0, Math.round(restantMs / 1000)),
+    temps: p.etape === "attente" && p.defi
+      ? Math.max(0, Math.round((p.creee + DEFI_ATTENTE_S * 1000 - maintenant) / 1000))
+      : Math.max(0, Math.round(restantMs / 1000)),
+    defi: p.defi,
     pause: enPause ? { adversaireAbsent: !!autre && !autre.present, reconnexion: Math.max(0, Math.round(reconnexion / 1000)) } : null,
     fin: fin,
     revanche: p.etape === "finie" ? {
@@ -535,6 +543,7 @@ const duelInit: nkruntime.MatchInitFunction<PartieDuel> = function (ctx, logger,
   chargerReglages(nk, logger);
   const attendus = params.attendus ? String(params.attendus).split(",") : [];
   const p = nouvellePartieDuel(String(params.mode), String(params.difficulte), String(params.code || ""), String(params.createur || ""), attendus, Date.now());
+  p.defi = params.defi === "1";
   if (params.salon) {
     const salon = lireSalon(nk, String(params.salon)).salon;
     p.salon = String(params.salon);
@@ -613,7 +622,15 @@ const duelFin: nkruntime.MatchTerminateFunction<PartieDuel> = function (ctx, log
   return { state: state };
 };
 
+/** Défi refusé (« refus:<userId> », envoyé par le RPC salon) : la partie est annulée au tic suivant. */
+function refusDefi(p: PartieDuel, userId: string): boolean {
+  if (!p.defi || p.etape !== "attente" || userId === p.createur || p.attendus.indexOf(userId) < 0) return false;
+  annulerDuel(p, "defi_refuse");
+  return true;
+}
+
 const duelSignal: nkruntime.MatchSignalFunction<PartieDuel> = function (ctx, logger, nk, dispatcher, tick, state, data) {
+  if (data.indexOf("refus:") === 0 && refusDefi(state, data.slice(6))) envoyerVues(dispatcher, state, Date.now());
   return { state: state, data: "" };
 };
 

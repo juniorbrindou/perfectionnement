@@ -3,7 +3,7 @@ description: "Perfectionnement : le duel des cartes bibliques."
 publish_to: 'none'
 
 # Code de version au-dessus de celui de Godot (600) : la version Flutter s'installe par-dessus.
-version: 0.8.1+801
+version: 0.8.2+802
 
 environment:
   sdk: ^3.12.2
@@ -48,7 +48,7 @@ flutter:
     - assets/sons/defaite.wav
     - assets/sons/feu.wav
     - assets/sons/tonnerre.wav
-    - assets/sons/musique/musique_1.mp3
+    - assets/sons/musique/
     - assets/aventure/etoile.png
     - assets/duel/lait.jpg
     - assets/duel/manne.jpg
