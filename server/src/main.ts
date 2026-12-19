@@ -32,6 +32,7 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
   initializer.registerRpc("aventure", rpcAventure);
   initializer.registerRpc("duel_ami", rpcDuelAmi);
   initializer.registerRpc("salon", rpcSalon);
+  initializer.registerRpc("compte_supprimer", rpcCompteSupprimer);
   initializer.registerRpc("reglages", rpcReglages);
   initializer.registerRpc("reglages_admin", rpcReglagesAdmin);
   initializer.registerRpc("cartes_admin", rpcCartesAdmin);

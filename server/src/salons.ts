@@ -409,15 +409,7 @@ const rpcSalon: nkruntime.RpcFunction = function (ctx, logger, nk, payload) {
   }
 
   if (action === "quitter") {
-    const l = lireLien(nk, moi);
-    if (!l.lien.salon) return JSON.stringify({ ok: true });
-    const lu = lireSalon(nk, l.lien.salon);
-    const ecritures = [ecritureLien(moi, { salon: "", demande: l.lien.demande }, l.version)];
-    if (lu.salon) {
-      if (retirerMembre(lu.salon, moi)) ecritures.push(ecritureSalon(lu.salon, lu.version));
-      else nk.storageDelete([{ collection: COLLECTION_SALONS, key: lu.salon.id, userId: SYSTEME, version: lu.version }]);
-    }
-    nk.storageWrite(ecritures);
+    quitterSalon(nk, moi);
     return JSON.stringify({ ok: true });
   }
 
@@ -442,6 +434,35 @@ function membresEnLigne(nk: nkruntime.Nakama, s: Salon, moi: string): { [userId:
   } catch (e) { /* inconnu : personne n'est montré connecté */ }
   return r;
 }
+
+/** Le joueur quitte son salon (le Berger part : le premier du classement le devient ; salon vide : supprimé). */
+function quitterSalon(nk: nkruntime.Nakama, userId: string): void {
+  const l = lireLien(nk, userId);
+  if (!l.lien.salon) return;
+  const lu = lireSalon(nk, l.lien.salon);
+  const ecritures = [ecritureLien(userId, { salon: "", demande: l.lien.demande }, l.version)];
+  if (lu.salon) {
+    if (retirerMembre(lu.salon, userId)) ecritures.push(ecritureSalon(lu.salon, lu.version));
+    else nk.storageDelete([{ collection: COLLECTION_SALONS, key: lu.salon.id, userId: SYSTEME, version: lu.version }]);
+  }
+  nk.storageWrite(ecritures);
+}
+
+/** Suppression du compte (exigée par Google Play) : salon quitté, demande retirée, puis compte, portefeuille,
+ *  stockage et classement effacés par Nakama. Irréversible. */
+const rpcCompteSupprimer: nkruntime.RpcFunction = function (ctx, logger, nk, payload) {
+  if (!ctx.userId) throw refus("Connexion requise.", nkruntime.Codes.UNAUTHENTICATED);
+  const d = payload ? JSON.parse(payload) : {};
+  if (d.confirmation !== "SUPPRIMER") throw refus("Suppression non confirmée.", nkruntime.Codes.INVALID_ARGUMENT);
+  const moi = ctx.userId;
+  const l = lireLien(nk, moi);
+  if (l.lien.demande) retirerDemande(nk, l.lien.demande, moi);
+  quitterSalon(nk, moi);
+  try { nk.leaderboardRecordDelete(CLASSEMENT_XP, moi); } catch (e) { /* pas classé */ }
+  nk.accountDeleteId(moi, false);
+  logger.info("Compte supprimé à la demande du joueur : %s", moi);
+  return JSON.stringify({ ok: true });
+};
 
 function retirerDemande(nk: nkruntime.Nakama, salonId: string, userId: string): void {
   const l = lireSalon(nk, salonId);

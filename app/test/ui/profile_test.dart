@@ -72,6 +72,22 @@ void main() {
     expect(find.text('Se déconnecter'), findsNothing);
   });
 
+  testWidgets('suppression du compte : bouton désactivé tant que SUPPRIMER n’est pas écrit', (tester) async {
+    await open(tester, ProfileView.profile);
+    await tester.tap(find.text('Supprimer mon compte'));
+    await settle(tester, frames: 5);
+    TextButton confirm() => tester.widget<TextButton>(find.widgetWithText(TextButton, 'Supprimer pour toujours'));
+    expect(confirm().onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'supprim');
+    await tester.pump();
+    expect(confirm().onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'supprimer');
+    await tester.pump();
+    expect(confirm().onPressed, isNotNull);
+    await capture('profil_suppression');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('création : mots de passe différents refusés sans appeler le serveur', (tester) async {
     await open(tester, ProfileView.create);
     await tester.enterText(find.byType(TextField).at(0), 'moi@exemple.fr');

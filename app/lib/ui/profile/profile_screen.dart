@@ -192,7 +192,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         if (_error != null && !_renaming) _message(u, _error!),
       ] else
         ..._guest(u, online),
+      if (online) _link(u, 'Supprimer mon compte', _deleteAccount, color: const Color(0xFFFF8FA3), size: 13),
     ];
+  }
+
+  /// Suppression définitive, après avoir tapé SUPPRIMER (exigée par Google Play).
+  Future<void> _deleteAccount() async {
+    final ok = await showDialog<bool>(context: context, builder: (_) => const _DeleteDialog());
+    if (ok == true) await _run(_online.deleteAccount);
   }
 
   /// Déconnexion, après confirmation : le compte reste sur le serveur.
@@ -747,3 +754,55 @@ class _GoldDust extends CustomPainter {
   @override
   bool shouldRepaint(_GoldDust old) => false;
 }
+
+class _DeleteDialog extends StatefulWidget {
+  const _DeleteDialog();
+
+  @override
+  State<_DeleteDialog> createState() => _DeleteDialogState();
+}
+
+class _DeleteDialogState extends State<_DeleteDialog> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sure = _text.text.trim().toUpperCase() == 'SUPPRIMER';
+    return AlertDialog(
+      title: const Text('Supprimer mon compte ?'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Ton pseudo, tes talents, ton niveau, tes étoiles et ta place au classement sont effacés '
+                'pour toujours. Si tu es dans un salon, tu le quittes. Cette action ne peut pas être annulée.'),
+            const SizedBox(height: 12),
+            const Text('Pour confirmer, écris SUPPRIMER :'),
+            TextField(
+              controller: _text,
+              autofocus: true,
+              textCapitalization: TextCapitalization.characters,
+              autocorrect: false,
+              onChanged: (_) => setState(() {}),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Annuler')),
+        TextButton(
+          onPressed: sure ? () => Navigator.pop(context, true) : null,
+          child: const Text('Supprimer pour toujours'),
+        ),
+      ],
+    );
+  }
+}
+

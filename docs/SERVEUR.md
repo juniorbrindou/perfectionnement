@@ -524,3 +524,14 @@ Le joueur retrouve son compte avec « J'ai déjà un compte ». Vérifié contre
 l'application : refusé pour un invité ; avec un compte e-mail, un nouvel invité est créé et le compte e-mail
 reste sur le serveur. Les comptes de test ont été supprimés depuis.
 
+## Suppression du compte : 2026-12-19 (0.8.4)
+
+RPC `compte_supprimer { confirmation: "SUPPRIMER" }` (exigée par Google Play), pour tout compte, invité compris :
+demande d'adhésion retirée, salon quitté (le Berger part : le premier du classement le devient ; salon vide :
+supprimé), enregistrement du classement effacé, puis `accountDeleteId` (compte, portefeuille, stockage). Irréversible.
+Dans l'application : « Supprimer mon compte » en bas du profil, confirmé en écrivant SUPPRIMER ; le téléphone repart
+sur un nouvel invité (`Online.deleteAccount`, commun avec la déconnexion).
+
+Vérifié en ligne avec le code de l'application : compte e-mail créant un salon, puis suppression : l'ancien compte
+n'existe plus (404 console), son salon vide a disparu, un nouvel invité est créé. Comptes de test supprimés.
+

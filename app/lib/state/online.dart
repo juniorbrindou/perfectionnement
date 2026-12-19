@@ -350,6 +350,24 @@ class Online {
         await _client.sessionLogout(session: old);
       } catch (_) {} // Hors ligne : la session gardée est oubliée quand même.
     }
+    return _startOver();
+  }
+
+  /// Suppression définitive du compte (exigée par Google Play) : le serveur efface le compte, le
+  /// portefeuille, la progression et le classement, puis le téléphone repart sur un nouvel invité.
+  /// Renvoie un message d'erreur, ou null.
+  Future<String?> deleteAccount() async {
+    if (!await _ensureSession()) return 'Pas de connexion au serveur.';
+    try {
+      await rpc('compte_supprimer', {'confirmation': 'SUPPRIMER'});
+    } catch (e) {
+      return _message(e);
+    }
+    return _startOver();
+  }
+
+  /// Oublie le compte du téléphone (session, cache, identifiant d'appareil) et repart en invité.
+  Future<String?> _startOver() async {
     _session = null;
     await _delete(_sessionFile);
     await _delete(_cacheFile);
@@ -357,7 +375,7 @@ class Online {
     _forget();
     final ok = await connectGuest();
     unawaited(onAccountChanged?.call());
-    return ok ? null : 'Déconnecté. Le serveur ne répond pas : reconnecte-toi plus tard.';
+    return ok ? null : 'Le serveur ne répond pas : reconnecte-toi plus tard.';
   }
 
   Future<void> _adopt(Session session) async {
