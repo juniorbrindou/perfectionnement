@@ -83,6 +83,7 @@ void main() {
     expect(find.text('Défier'), findsOneWidget, reason: 'seul le membre connecté peut être défié');
     expect(find.byTooltip('Hors ligne'), findsOneWidget);
     expect(find.byTooltip('Retirer du salon'), findsNWidgets(2), reason: 'le Berger ne se retire pas lui-même');
+
     expect(tester.takeException(), isNull);
   });
 }

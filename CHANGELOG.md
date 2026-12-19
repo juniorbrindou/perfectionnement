@@ -3,6 +3,10 @@
 Chaque section devient les notes d'une version publiée (`.\publier <version>`, voir docs/RELEASES.md).
 Elles s'affichent dans le jeu quand une mise à jour est disponible : les écrire pour les joueurs.
 
+## 0.8.5
+
+- **Salons** : le Berger peut modifier le nom et la devise de son salon.
+
 ## 0.8.4
 
 - **Supprimer mon compte** : depuis ton profil, en écrivant SUPPRIMER pour confirmer. Ton pseudo, tes talents, ta progression et ta place au classement sont effacés pour toujours.

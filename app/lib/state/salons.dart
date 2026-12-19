@@ -148,6 +148,10 @@ abstract final class Salons {
   static Future<void> cancelRequest() => _call('annuler_demande');
   static Future<void> leave() => _call('quitter');
 
+  /// Le Berger change le nom et la devise du salon.
+  static Future<SalonInfo> rename(String id, String name, String motto) async =>
+      SalonInfo.fromJson(await _call('renommer', {'id': id, 'nom': name, 'devise': motto}));
+
   /// Le Berger retire un membre.
   static Future<SalonInfo> exclude(String id, String player) async =>
       SalonInfo.fromJson(await _call('exclure', {'id': id, 'joueur': player}));

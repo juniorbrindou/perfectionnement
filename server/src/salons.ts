@@ -8,6 +8,7 @@
 //   voir { id }                           → fiche (et demandes reçues si l'on est le Berger)
 //   creer { nom, devise, couleur, theme, difficulte, contenu }
 //   demander { id }   annuler_demande   repondre { id, joueur, accepte }   quitter
+//   renommer { id, nom, devise }          → le Berger change le nom et la devise du salon (PRD §6.5)
 //   exclure { id, joueur }                → le Berger retire un membre (PRD §6.5)
 //   defier { joueur }                     → défi direct d'un membre connecté (PRD §6.4) : { matchId } ;
 //                                           le défié reçoit une notification (code 101)
@@ -88,6 +89,15 @@ function verifierSalon(d: any, cartes: CarteSource[]): string {
   if (["bible", "testament", "livres", "categorie"].indexOf(String(c.type)) < 0) return "Contenu inconnu.";
   if (c.type !== "bible" && (!Array.isArray(c.valeurs) || c.valeurs.length === 0)) return "Choisis au moins un élément.";
   if (questionsDuSalon(cartes, String(d.difficulte), { type: c.type, valeurs: c.valeurs || [] }) < SALON_QUESTIONS_MIN) return "Pas encore assez de questions.";
+  return "";
+}
+
+/** "" si le nom et la devise sont valables, sinon la raison. `autres` : noms des autres salons. */
+function verifierNomSalon(nom: string, devise: string, autres: string[]): string {
+  nom = nom.trim();
+  if (nom.length < SALON_NOM_MIN || nom.length > SALON_NOM_MAX) return "Le nom fait de " + SALON_NOM_MIN + " à " + SALON_NOM_MAX + " caractères.";
+  if (devise.trim().length > SALON_DEVISE_MAX) return "La devise fait au plus " + SALON_DEVISE_MAX + " caractères.";
+  if (autres.some(function (a) { return a.toLowerCase() === nom.toLowerCase(); })) return "Ce nom est déjà pris.";
   return "";
 }
 
@@ -293,6 +303,20 @@ const rpcSalon: nkruntime.RpcFunction = function (ctx, logger, nk, payload) {
 
   if (action === "voir") {
     const s = salonExistant(nk, d.id).salon;
+    return JSON.stringify(ficheSalon(s, moi, lireLien(nk, moi).lien, membresEnLigne(nk, s, moi)));
+  }
+
+  if (action === "renommer") {
+    const { salon: s, version } = salonExistant(nk, d.id);
+    if (s.berger !== moi) throw refus("Seul le Berger peut renommer le salon.", nkruntime.Codes.PERMISSION_DENIED);
+    const nom = String(d.nom || "").trim();
+    const devise = String(d.devise || "").trim();
+    const autres = tousLesSalons(nk, logger, maintenant).filter(function (x) { return x.id !== s.id; }).map(function (x) { return x.nom; });
+    const probleme = verifierNomSalon(nom, devise, autres);
+    if (probleme) throw refus(probleme, nkruntime.Codes.INVALID_ARGUMENT);
+    s.nom = nom;
+    s.devise = devise;
+    nk.storageWrite([ecritureSalon(s, version)]);
     return JSON.stringify(ficheSalon(s, moi, lireLien(nk, moi).lien, membresEnLigne(nk, s, moi)));
   }
 

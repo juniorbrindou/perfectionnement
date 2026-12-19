@@ -535,3 +535,12 @@ sur un nouvel invité (`Online.deleteAccount`, commun avec la déconnexion).
 Vérifié en ligne avec le code de l'application : compte e-mail créant un salon, puis suppression : l'ancien compte
 n'existe plus (404 console), son salon vide a disparu, un nouvel invité est créé. Comptes de test supprimés.
 
+## Renommer le salon : 2026-12-19 (0.8.5)
+
+RPC `salon` `renommer { id, nom, devise }` : réservé au Berger, mêmes règles qu'à la création (nom de 3 à 24
+caractères, devise de 60 au plus, nom unique sans tenir compte de la casse, hors le salon lui-même). Dans
+l'application : « Modifier le nom du salon » sur la fiche, visible du seul Berger. Vérifié en ligne avec le code
+de l'application : renommage accepté, nom trop court refusé, salon inconnu refusé ; comptes de test supprimés.
+Pas vérifié : le refus pour un membre non-Berger (même contrôle que les autres actions du Berger, testé en
+unitaire pour les règles de nom seulement).
+

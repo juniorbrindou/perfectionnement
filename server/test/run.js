@@ -746,6 +746,14 @@ test("défi direct : seul le défié entre, refus, délai d'une minute, départ 
   assert.strictEqual(g.refusDefi(parti, "b"), false, "partie déjà annulée");
 });
 
+test("salons : renommer, nom et devise contrôlés comme à la création", function () {
+  assert.strictEqual(g.verifierNomSalon("Les Béréens", "", ["Autre"]), "");
+  assert.ok(g.verifierNomSalon("ab", "", []).indexOf("caractères") >= 0);
+  assert.ok(g.verifierNomSalon("x".repeat(25), "", []).indexOf("caractères") >= 0);
+  assert.ok(g.verifierNomSalon("Les Béréens", "d".repeat(61), []).indexOf("devise") >= 0);
+  assert.ok(g.verifierNomSalon("  les BÉRÉENS ", "", ["Les Béréens"]).indexOf("déjà pris") >= 0);
+});
+
 test("salons : demande d'adhésion, acceptée par le Berger seulement", function () {
   const nk = fauxNakamaSalons({ a: 100, b: 100, c: 100 });
   const s = g.nouveauSalon("s1", { nom: "Bérée", couleur: 1, theme: "jardin", difficulte: "lait", contenu: { type: "bible" } }, "a", "joueur-a", Date.now());

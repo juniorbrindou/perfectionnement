@@ -84,6 +84,55 @@ class _SalonPageState extends State<SalonPage> {
     }
   }
 
+  /// Le Berger change le nom et la devise (PRD §6.5). Le serveur refuse un nom déjà pris.
+  Future<void> _rename(SalonInfo s) async {
+    final name = TextEditingController(text: s.name);
+    final motto = TextEditingController(text: s.motto);
+    String? error;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => StatefulBuilder(
+        builder: (c, setD) => AlertDialog(
+          title: const Text('Modifier le salon'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: name,
+                  maxLength: 24,
+                  decoration: InputDecoration(labelText: 'Nom du salon', errorText: error),
+                ),
+                TextField(
+                  controller: motto,
+                  maxLength: 60,
+                  decoration: const InputDecoration(labelText: 'Devise (facultative)'),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annuler')),
+            TextButton(
+              onPressed: () {
+                if (name.text.trim().length < 3) {
+                  setD(() => error = 'Le nom fait de 3 à 24 caractères.');
+                } else {
+                  Navigator.pop(c, true);
+                }
+              },
+              child: const Text('Enregistrer'),
+            ),
+          ],
+        ),
+      ),
+    );
+    final newName = name.text, newMotto = motto.text;
+    name.dispose();
+    motto.dispose();
+    if (ok == true) await _act(() => Salons.rename(s.id, newName, newMotto));
+  }
+
   /// Le Berger retire un membre (PRD §6.5).
   Future<void> _exclude(SalonInfo s, SalonRank r) async {
     final ok = await showDialog<bool>(
@@ -419,6 +468,11 @@ class _SalonPageState extends State<SalonPage> {
             height: 52 * k,
             fontSize: 19 * k,
           ),
+          if (s.isShepherd)
+            TextButton(
+              onPressed: _busy ? null : () => _rename(s),
+              child: Text('Modifier le nom du salon', style: bodyStyle(14 * k, t.soft, weight: 900)),
+            ),
           TextButton(
             onPressed: _busy ? null : _leave,
             child: Text('Quitter le salon', style: bodyStyle(14 * k, t.soft, weight: 900)),
